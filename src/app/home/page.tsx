@@ -34,6 +34,7 @@ import ProjectDetailsTile from "@/components/tiles/home/ProjectDetailsTile";
 import BusinessPreviewTile from "@/components/tiles/home/BusinessPreviewTile";
 import ContactTile from "@/components/tiles/home/ContactTile";
 import BlogTile from "@/components/tiles/home/BlogTile";
+import CelebrationPopup from "@/components/CelebrationPopup";
 
 const TILE_CONFIG: Record<string, { className: string; content: React.ReactNode }> = {
     intro: { className: "md:col-span-2 lg:col-span-2 h-75", content: <IntroTile /> },
@@ -160,6 +161,7 @@ export default function HomeInner() {
                     </DragOverlay>
                 </DndContext>
             </div>
+            <CelebrationPopup />
         </main>
     );
 }
