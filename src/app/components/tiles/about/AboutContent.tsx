@@ -7,6 +7,7 @@ import {
   FiExternalLink,
   FiX,
   FiCode,
+  FiStar,
 } from "react-icons/fi";
 import { FaQuoteLeft } from "react-icons/fa6";
 import { useEffect, useMemo, useState } from "react";
@@ -159,6 +160,19 @@ export default function AboutContent({ testimonials: initialTestimonials = EMPTY
 
   const previewExperience = useMemo(() => careersData.slice(0, 2), []);
   const previewEducation = useMemo(() => education.slice(0, 2), []);
+
+  const { workTestimonials, siteTestimonials } = useMemo(() => {
+    const work: TestimonialItem[] = [];
+    const site: TestimonialItem[] = [];
+    for (const item of testimonials) {
+      if (item.company === "Website Feedback" || item.position === "Site Visitor") {
+        site.push(item);
+      } else {
+        work.push(item);
+      }
+    }
+    return { workTestimonials: work, siteTestimonials: site };
+  }, [testimonials]);
 
   useEffect(() => {
     if (initialTestimonials.length === 0) {
@@ -348,43 +362,85 @@ export default function AboutContent({ testimonials: initialTestimonials = EMPTY
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {loading ? (
-                <>
-                  <TestimonialSkeleton />
-                  <TestimonialSkeleton />
-                  <TestimonialSkeleton />
-                </>
-              ) : testimonials.length > 0 ? (
-                testimonials.map((item) => (
-                  <GlowContainer key={item.id}>
-                    <GlowBorder />
-                    <article
-                      className="group relative z-10 h-full rounded-[calc(1.5rem-1.5px)] border border-gray-200/80 bg-[#f8fafc] p-4 dark:border-gray-700 dark:bg-[#111821] sm:p-5 flex flex-col overflow-hidden"
-                    >
-                      <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#94a3b8] ring-1 ring-gray-200 dark:bg-[#0d1117] dark:text-[#cbd5e1] dark:ring-gray-600">
-                        <FaQuoteLeft className="h-4 w-4" />
-                      </div>
-                      <p className="mt-4 text-xs leading-5 text-gray-700 dark:text-gray-200 sm:text-sm sm:leading-6">
-                        {item.quote}
-                      </p>
-                      <div className="mt-auto pt-4">
-                        <h3 className="text-sm font-semibold tracking-tight text-gray-900 dark:text-white sm:text-base">
-                          - {item.name}
-                        </h3>
-                        <p className="mt-1 text-[11px] text-gray-500 dark:text-gray-400 sm:text-xs">
-                          {item.position} {item.company ? `• ${item.company}` : ""}
+            {loading ? (
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                <TestimonialSkeleton />
+                <TestimonialSkeleton />
+                <TestimonialSkeleton />
+              </div>
+            ) : testimonials.length > 0 ? (
+              <div className="space-y-6">
+                {workTestimonials.length > 0 && (
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                    {workTestimonials.map((item) => (
+                      <article
+                        key={item.id}
+                        className="group relative h-full rounded-3xl border border-black/[0.06] bg-white/90 p-5 dark:border-white/10 dark:bg-[#111821] shadow-2xs hover:-translate-y-0.5 transition-all duration-300 flex flex-col overflow-hidden"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-zinc-100 text-zinc-500 dark:bg-[#0d1117] dark:text-zinc-300">
+                            <FaQuoteLeft className="h-3.5 w-3.5" />
+                          </div>
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border border-amber-200/60 dark:border-amber-800/40">
+                            <FiStar className="h-3 w-3" fill="currentColor" />
+                            {item.rating ?? 5}
+                          </span>
+                        </div>
+                        <p className="mt-4 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-sm">
+                          &ldquo;{item.quote}&rdquo;
                         </p>
-                      </div>
-                    </article>
-                  </GlowContainer>
-                ))
-              ) : (
-                <div className="col-span-1 md:col-span-2 xl:col-span-3 text-center py-10 text-gray-500">
-                  No testimonials yet.
-                </div>
-              )}
-            </div>
+                        <div className="mt-auto pt-4">
+                          <h3 className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-white">
+                            {item.name}
+                          </h3>
+                          <p className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">
+                            {item.position} {item.company ? `• ${item.company}` : ""}
+                          </p>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                )}
+
+                {siteTestimonials.length > 0 && (
+                  <div className="space-y-3 pt-2 border-t border-black/[0.06] dark:border-white/10">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-sm font-normal font-decorative text-zinc-900 dark:text-white">
+                        Site Visitor Notes
+                      </h3>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/50">
+                        {siteTestimonials.length} {siteTestimonials.length === 1 ? "Note" : "Notes"}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                      {siteTestimonials.map((item) => (
+                        <article
+                          key={item.id}
+                          className="p-3.5 rounded-3xl bg-sky-50/50 dark:bg-sky-950/20 border border-sky-200/50 dark:border-sky-800/40 shadow-2xs hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-2"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-bold text-zinc-900 dark:text-white truncate">
+                              {item.name}
+                            </span>
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 dark:bg-zinc-900/90 text-amber-600 dark:text-amber-400 border border-black/[0.05] dark:border-white/10 shrink-0">
+                              <FiStar className="h-2.5 w-2.5" fill="currentColor" />
+                              {item.rating ?? 5}
+                            </span>
+                          </div>
+                          <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed line-clamp-3">
+                            &ldquo;{item.quote}&rdquo;
+                          </p>
+                        </article>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="text-center py-10 text-zinc-500 dark:text-zinc-400">
+                No testimonials yet.
+              </div>
+            )}
           </SectionCard>
         </div>
       </div>
