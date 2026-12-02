@@ -30,21 +30,8 @@ export default function TestimoniesPage() {
           <TestimonyForm />
         </div>
 
-        {/* Testimonies Section */}
-        <div className="space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-black/[0.06] dark:border-white/10">
-            <div className="space-y-0.5">
-              <h2 className="text-xl sm:text-2xl font-normal font-decorative tracking-[-0.02em] text-zinc-900 dark:text-white">
-                Community &amp; Client Feedback
-              </h2>
-              <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-                What visitors and collaborators have shared.
-              </p>
-            </div>
-          </div>
-
-          <TestimonyList />
-        </div>
+        {/* Separated Work Testimonies & Compact Site Visitor Feedback */}
+        <TestimonyList />
       </div>
     </main>
   );
