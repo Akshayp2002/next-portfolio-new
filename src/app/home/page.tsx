@@ -130,6 +130,7 @@ export default function HomeInner() {
     return (
         <main className="min-h-screen py-5 flex justify-center w-full">
             <div className="max-w-[1200px] w-full px-4 relative">
+                <CelebrationPopup />
                 <DndContext
                     id="final-stable-bento"
                     sensors={sensors}
@@ -161,7 +162,6 @@ export default function HomeInner() {
                     </DragOverlay>
                 </DndContext>
             </div>
-            <CelebrationPopup />
         </main>
     );
 }

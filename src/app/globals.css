@@ -160,3 +160,24 @@ textarea,
   animation: celebrationDropIn 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
   will-change: opacity, transform;
 }
+
+@keyframes envelopeCardFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.envelope-float-1 {
+  animation: envelopeCardFloat 4.2s ease-in-out infinite;
+}
+
+.envelope-float-2 {
+  animation: envelopeCardFloat 4.8s ease-in-out 0.6s infinite;
+}
+
+.envelope-float-3 {
+  animation: envelopeCardFloat 4.5s ease-in-out 1.2s infinite;
+}

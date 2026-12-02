@@ -70,7 +70,7 @@ export default function CelebrationPopup() {
     const formattedCount = formatDownloads(downloads);
 
     return (
-        <div className="fixed top-4 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:top-6 sm:right-6 z-50 w-[calc(100%-2rem)] max-w-xs sm:max-w-sm celebration-drop-enter">
+        <div className="mb-4 w-full sm:mb-0 sm:fixed sm:top-6 sm:right-6 sm:z-50 sm:w-[calc(100%-3rem)] sm:max-w-sm celebration-drop-enter">
             <div
                 role="link"
                 tabIndex={0}
