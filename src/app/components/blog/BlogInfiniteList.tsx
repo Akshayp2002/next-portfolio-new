@@ -30,9 +30,7 @@ export default function BlogInfiniteList({ initialItems = [], total: initialTota
 
   const fetchBlogs = useCallback(async (pageNum: number) => {
     try {
-      const response = await fetch(`/api/blogs?page=${pageNum}&limit=${itemsPerPage}`, {
-        cache: "no-store",
-      });
+      const response = await fetch(`/api/blogs?page=${pageNum}&limit=${itemsPerPage}`);
       const payload = (await response.json()) as BlogsApiResponse;
       
       if (pageNum === 1) {

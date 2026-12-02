@@ -39,15 +39,17 @@ const GlowBorder = styled.div`
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    transparent 100deg,
-    #63fafacd 150deg,
-    #60a5fa 180deg,
+    transparent 110deg,
+    rgba(56, 189, 248, 0.45) 155deg,
+    rgba(16, 185, 129, 0.45) 185deg,
     transparent 230deg,
     transparent 360deg
   );
-  animation: ${spinGlow} 4s linear infinite;
+  animation: ${spinGlow} 6s linear infinite;
   z-index: 0;
-  filter: blur(4px);
+  filter: blur(6px);
+  opacity: 0.45;
+  transition: opacity 0.3s ease;
 `;
 
 type TestimonialItem = {
@@ -59,7 +61,7 @@ type TestimonialItem = {
   rating: number;
 };
 
-const skills = ["Software Developer", "Laravel", "PHP", "Tailwind"];
+const skills = ["Software Developer", "Open Source", "Product Engineering", "UI Craft"];
 
 const education = [
   {
@@ -86,8 +88,8 @@ const education = [
 
 function Pill({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-semibold text-gray-600 dark:border-gray-700 dark:bg-[#111821] dark:text-gray-200">
-      <FiCode className="h-3.5 w-3.5" />
+    <span className="inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-white/85 px-3 py-1 text-xs font-semibold text-zinc-700 shadow-2xs dark:border-white/10 dark:bg-zinc-900/85 dark:text-zinc-200">
+      <FiCode className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
       {label}
     </span>
   );
@@ -103,13 +105,13 @@ function SectionCard({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-4xl bg-white p-4 dark:bg-[#0d1117] dark:ring-2 dark:ring-gray-700 sm:p-5 lg:p-6">
+    <section className="rounded-4xl bg-gradient-to-br from-white via-[#fcfcfb] to-[#f6f5f2] dark:from-[#0d1117] dark:via-[#101520] dark:to-[#0d1117] border border-black/5 dark:border-white/5 dark:ring-2 dark:ring-gray-700 shadow-[0_8px_30px_rgba(0,0,0,0.04)] p-5 sm:p-6">
       <div className="flex items-center justify-between gap-3 pb-4">
-        <h2 className="text-lg font-bold font-decorative tracking-tight text-gray-900 dark:text-white sm:text-xl md:text-2xl">
+        <h2 className="text-lg font-bold font-decorative tracking-tight text-zinc-900 dark:text-white sm:text-xl md:text-2xl">
           {title}
         </h2>
         {badge && (
-          <span className="rounded-full border border-gray-200/80 bg-white/90 px-3 py-1 text-xs font-semibold text-gray-600 dark:border-gray-700 dark:bg-[#111821] dark:text-gray-200">
+          <span className="rounded-full border border-black/[0.06] bg-white/90 px-3 py-1 text-xs font-semibold text-zinc-600 dark:border-white/10 dark:bg-zinc-900/90 dark:text-zinc-300">
             {badge}
           </span>
         )}
@@ -168,14 +170,22 @@ export default function AboutContent({ testimonials: initialTestimonials = EMPTY
       const fetchTestimonials = async () => {
         try {
           const response = await fetch('/api/reviews');
-          const data = await response.json();
-          const formattedData = data.map((item: any) => ({
+          const data = (await response.json()) as Array<{
+            id: number;
+            review?: string;
+            quote?: string;
+            name: string;
+            position: string;
+            company: string;
+            rating?: number;
+          }>;
+          const formattedData = data.map((item) => ({
             id: item.id,
-            quote: item.review || item.quote,
+            quote: item.review || item.quote || "",
             name: item.name,
             position: item.position,
             company: item.company,
-            rating: item.rating
+            rating: item.rating ?? 5,
           }));
           setTestimonials(formattedData);
         } catch (error) {
@@ -207,24 +217,38 @@ export default function AboutContent({ testimonials: initialTestimonials = EMPTY
     <main className="min-h-screen py-5 flex justify-center">
       <div className="max-w-[1200px] w-full px-4">
         <div className="grid grid-cols-1 gap-5">
-          <section className="min-h-75 rounded-4xl bg-white p-4 dark:bg-[#0d1117] dark:ring-2 dark:ring-gray-700 sm:p-5 md:px-10 lg:px-16">
-            <div className="h-full flex flex-col justify-center">
-              <div className="flex items-center gap-6 mb-3">
-                <div className="relative w-24 h-24 shrink-0">
+          <section className="relative overflow-hidden rounded-4xl bg-gradient-to-br from-white via-[#fcfcfb] to-[#f4f3ef] dark:from-[#0d1117] dark:via-[#101622] dark:to-[#0d1117] border border-black/5 dark:border-white/5 dark:ring-2 dark:ring-gray-700 shadow-[0_8px_30px_rgba(0,0,0,0.04)] p-4 sm:p-5 lg:p-6">
+            <div className="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-sky-200/35 dark:bg-sky-500/10 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-20 -left-20 w-48 h-48 rounded-full bg-amber-200/25 dark:bg-amber-500/5 blur-3xl" />
+
+            <div className="relative z-10 flex flex-col justify-center">
+              <div className="flex items-center gap-3.5 sm:gap-4 mb-2.5">
+                <div className="relative shrink-0 w-fit">
                   <Image
                     src="/mepopper.png"
                     alt="Akshay profile"
-                    width={100}
-                    height={100}
-                    className="rounded-full"
+                    width={64}
+                    height={64}
+                    priority
+                    className="w-14 sm:w-16 h-auto object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.08)]"
                   />
                 </div>
+                <div>
+                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-700/50">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    About Me
+                  </span>
+                  <h1 className="mt-1 text-base sm:text-lg font-bold font-decorative tracking-tight text-zinc-900 dark:text-white leading-tight">
+                    Building products that feel effortless.
+                  </h1>
+                </div>
               </div>
-              <p className="mt-3 text-gray-500 dark:text-gray-300 text-xs leading-relaxed sm:text-sm md:text-base max-w-[900px]">
-                I am an enthusiastic Laravel developer with experience, keen to leverage my robust knowledge in Laravel and related technologies to significantly contribute to the company success while continuously expanding my expertise. I enjoy creating solutions from scratch, exploring how things work, and I am driven by curiosity to solve complex challenges.
+
+              <p className="text-zinc-600 dark:text-zinc-300 text-xs sm:text-sm leading-relaxed max-w-[880px]">
+                I&apos;m a Software Developer from Kerala who loves turning complex ideas into fast, intuitive digital products and open-source tools. From architecting reliable backend systems to sweating the smallest UI details, I&apos;m driven by curiosity and building software people genuinely enjoy using.
               </p>
 
-              <div className="mt-4 flex flex-wrap gap-2.5">
+              <div className="mt-3.5 flex flex-wrap gap-2">
                 {skills.map((skill) => (
                   <Pill key={skill} label={skill} />
                 ))}
@@ -340,7 +364,7 @@ export default function AboutContent({ testimonials: initialTestimonials = EMPTY
                       <p className="mt-4 text-xs leading-5 text-gray-700 dark:text-gray-200 sm:text-sm sm:leading-6">
                         {item.quote}
                       </p>
-                      <div className="mt-auto pt-1">
+                      <div className="mt-auto pt-4">
                         <h3 className="text-sm font-semibold tracking-tight text-gray-900 dark:text-white sm:text-base">
                           - {item.name}
                         </h3>

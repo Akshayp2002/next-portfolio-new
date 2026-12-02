@@ -17,6 +17,7 @@ const COLUMNS = [
         direction: "animate-marquee-down",
         items: [
             { name: "PHP", src: "/tech/php.svg" },
+            { name: "CodeIgniter", src: "/tech/codeigniter.png" },
             { name: "Android", src: "/tech/android.svg" },
             { name: "MySQL", src: "/tech/mysql.svg" },
             { name: "Redis", src: "/tech/redis.svg" },

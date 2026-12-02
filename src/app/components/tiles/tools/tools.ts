@@ -14,6 +14,13 @@ export const toolsData = [
     image: "/tech/php.svg",
   },
   {
+    name: "CodeIgniter",
+    description:
+      "CodeIgniter is a lightweight, high-performance PHP framework with a minimal footprint for building fast, dynamic web applications.",
+    link: "https://codeigniter.com/",
+    image: "/tech/codeigniter.png",
+  },
+  {
     name: "Angular",
     description:
       "Angular is a platform and framework for building single-page client applications using HTML and TypeScript.",

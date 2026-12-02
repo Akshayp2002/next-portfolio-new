@@ -27,7 +27,7 @@ export const careersData: CareerEntry[] = [
 
   {
     id: "mcs",
-    role: "Software Engineer",
+    role: "Senior Software Engineer",
     company: "Mayura Consultancy Services.",
     period: "June 2026 - Present",
     badge: "Current",
@@ -36,11 +36,12 @@ export const careersData: CareerEntry[] = [
     overview:
       "Mayura Consultancy Services (MCS) is a leading software consulting and development firm that delivers end-to-end digital transformation solutions to clients across various industries.",
     myRole:
-      "Software Engineer",
+      "I handle multiple end-to-end client projects spanning e-commerce and service-based platforms, including systems integrated with MLM architectures. I also coordinate closely with the development team and manage server instances to ensure reliable, scalable deployments.",
     projects: [
     ],
     skills: [
       { name: "Laravel", icon: "/tech/laravel.svg" },
+      { name: "CodeIgniter", icon: "/tech/codeigniter.png" },
       { name: "Bootstrap", icon: "/tech/bootstrap.svg" },
       { name: "PHP", icon: "/tech/php.svg" },
       { name: "MySQL", icon: "/tech/mysql.svg" },
