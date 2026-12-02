@@ -9,6 +9,8 @@ import BentoTile from "@/components/BentoTile";
 import ProjectTile from "@/components/tiles/projects/projectTile";
 import { projectsData } from "@/components/tiles/projects/projects";
 
+const projectsByName = new Map(projectsData.map((p) => [p.name, p]));
+
 export default function ProjectPage() {
     const [items, setItems] = useState(projectsData.map(p => p.name));
     const [activeId, setActiveId] = useState<string | null>(null);
@@ -77,15 +79,15 @@ export default function ProjectPage() {
                     <SortableContext items={items} strategy={rectSortingStrategy}>
                         <div
                             ref={gridRef}
-                            className="grid grid-cols-1 md:grid-cols-2 max-w-300 w-full" // Added gap-4 for safe spacing
+                            className="grid grid-cols-1 md:grid-cols-2 max-w-300 w-full"
                         >
                             {items.map((name) => {
-                                const project = projectsData.find(p => p.name === name);
+                                const project = projectsByName.get(name);
                                 if (!project) return null;
 
                                 return (
-                                    <SortableItem key={name} id={name} disabled={isMobile}>
-                                        <BentoTile className="w-full h-full md:h-75 transition-all duration-200">
+                                    <SortableItem key={name} id={name} disabled={isMobile} className="h-full">
+                                        <BentoTile className="w-full h-full lg:min-h-75 transition-all duration-200">
                                             <ProjectTile project={project} />
                                         </BentoTile>
                                     </SortableItem>
@@ -97,11 +99,11 @@ export default function ProjectPage() {
                     <DragOverlay>
                         {activeId ? (() => {
                             if (isMobile) return null;
-                            const activeProject = projectsData.find(p => p.name === activeId);
+                            const activeProject = projectsByName.get(activeId);
                             if (!activeProject) return null;
                             return (
                                 <BentoTile 
-                                    className="w-full h-full md:h-75 pointer-events-none"
+                                    className="w-full h-full lg:min-h-75 pointer-events-none"
                                     innerClassName="scale-105 shadow-[0_0_30px_rgba(0,0,0,0.1)] dark:shadow-[0_0_30px_rgba(255,255,255,0.05)]"
                                 >
                                     <ProjectTile project={activeProject} />

@@ -1,5 +1,28 @@
 export const projectsData = [
   {
+    name: "Call Blocker",
+    description:
+      "A lightweight, 100% offline Android app that blocks unwanted calls by number prefix or suffix. Cuts spam calls instantly before your phone rings.",
+    image: "/projects/call-blocker.png",
+    github: "https://github.com/Akshayp2002/Call-Blocker-for-Android",
+    view: "https://github.com/Akshayp2002/Call-Blocker-for-Android/releases",
+    workStatus: true,
+    date: "December - 2026",
+    demo: false,
+    personal: false,
+    openSource: true,
+    tech: [
+      {
+        name: "Kotlin",
+        image: "/tech/kotlin.svg",
+      },
+      {
+        name: "Android",
+        image: "/tech/android.svg",
+      },
+    ],
+  },
+  {
     name: "Scheduler List",
     description:
       "A real-time dashboard package for  Laravel's task scheduler. Track every Artisan command running, what's next, and trigger tasks on demand. Echo output streams live.",
@@ -10,6 +33,7 @@ export const projectsData = [
     date: "May - 2026",
     demo: false,
     personal: false,
+    openSource: true,
     tech: [
       {
         name: "PHP",
@@ -215,40 +239,40 @@ export const projectsData = [
       },
     ],
   },
-  {
-    name: "Home Lab System",
-    description:
-      "The Home Lab System is a self-hosted setup in my house, using an old computer to run private services with Docker and other software solutions.",
-    image: "/projects/homelabs.webp",
-    github: "https://github.com/Akshayp2002/homelab/tree/main",
-    view: false,
-    workStatus: true,
-    date: "January - 2025",
-    demo: false,
-    personal: true,
-    tech: [
-      {
-        name: "Docker",
-        image: "/tech/docker.svg",
-      },
-      {
-        name: "Jellyfin",
-        image: "/tech/jellyfin.svg",
-      },
-      {
-        name: "Tailscale",
-        image: "/tech/tailscale.svg",
-      },
-      {
-        name: "Immich",
-        image: "/tech/immich.svg",
-      },
-      {
-        name: "Linux",
-        image: "/tech/linux.svg",
-      },
-    ],
-  },
+  // {
+  //   name: "Home Lab System",
+  //   description:
+  //     "The Home Lab System is a self-hosted setup in my house, using an old computer to run private services with Docker and other software solutions.",
+  //   image: "/projects/homelabs.webp",
+  //   github: "https://github.com/Akshayp2002/homelab/tree/main",
+  //   view: false,
+  //   workStatus: true,
+  //   date: "January - 2025",
+  //   demo: false,
+  //   personal: true,
+  //   tech: [
+  //     {
+  //       name: "Docker",
+  //       image: "/tech/docker.svg",
+  //     },
+  //     {
+  //       name: "Jellyfin",
+  //       image: "/tech/jellyfin.svg",
+  //     },
+  //     {
+  //       name: "Tailscale",
+  //       image: "/tech/tailscale.svg",
+  //     },
+  //     {
+  //       name: "Immich",
+  //       image: "/tech/immich.svg",
+  //     },
+  //     {
+  //       name: "Linux",
+  //       image: "/tech/linux.svg",
+  //     },
+  //   ],
+  // },
   {
     name: "Quotes Generator",
     description:
@@ -288,6 +312,7 @@ export const projectsData = [
     workStatus: false,
     date: "Augest - 2024",
     demo: true,
+    openSource: true,
     tech: [
       {
         name: "Angular",

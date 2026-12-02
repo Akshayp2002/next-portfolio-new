@@ -9,6 +9,7 @@ interface Project {
     view?: string | boolean;
     github: string | boolean;
     personal?: boolean;
+    openSource?: boolean;
     workStatus?: boolean;
     date?: string;
     // [key: string]: any;
@@ -22,40 +23,50 @@ export default function ProjectTile({ project }: { project: Project }) {
     }
     return (
         <div className="flex flex-col h-full">
-            <div className="flex flex-col md:flex-row w-full p-6 md:p-8 gap-4 items-center md:items-start overflow-hidden flex-1">
-                {/* 1. Project Preview Image Placeholder */}
-                <div className="w-full md:w-1/2 h-48 md:h-full bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 flex items-center justify-center shrink-0">
-                    <Image src={imageSrc} alt={project.name} width={400} height={300} className="object-cover rounded-2xl" />
+            <div className="flex flex-col lg:flex-row w-full p-5 sm:p-6 xl:p-7 gap-4 sm:gap-5 items-stretch overflow-hidden flex-1">
+                {/* 1. Project Preview Image */}
+                <div className="w-full lg:w-[46%] xl:w-1/2 h-48 sm:h-52 lg:h-full min-h-[180px] bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden flex items-center justify-center shrink-0">
+                    <Image
+                        src={imageSrc}
+                        alt={project.name}
+                        width={400}
+                        height={300}
+                        className="w-full h-full object-cover"
+                    />
                 </div>
                 {/* 2. Content Section */}
-                <div className="flex flex-col justify-between w-full">
+                <div className="flex flex-col justify-between w-full flex-1 min-w-0">
                     {/* Text Content */}
                     <div>
-                        <h2 className="text-md lg:text-xl font-black text-gray-800 dark:text-gray-100 mb-2 tracking-tight font-decorative">
+                        <h2 className="text-base lg:text-lg xl:text-xl font-black text-gray-800 dark:text-gray-100 mb-1.5 tracking-tight font-decorative">
                             {project.name}
                         </h2>
-                        <p className="text-gray-500 dark:text-gray-300 text-sm md:text-xs xl:text-sm leading-relaxed mb-3">
+                        <p className="text-gray-500 dark:text-gray-300 text-sm lg:text-xs xl:text-sm leading-relaxed mb-3">
                             {project.description}
                         </p>
-                        {/* Tech Stack Icons */}
-                        <div className="flex gap-4 md:mb-8">
-                            {Array.isArray(project.tech) && project.tech.map((tech: { name: string; image: string }, i: number) => (
+                    </div>
+                    {/* Tech Stack Icons */}
+                    <div className="flex flex-wrap items-center gap-3 pt-2">
+                        {Array.isArray(project.tech) && project.tech.map((tech: { name: string; image: string }, i: number) => (
+                            <div
+                                key={`${tech.name}-${i}`}
+                                className="w-6 h-6 flex items-center justify-center shrink-0"
+                                title={tech.name}
+                            >
                                 <Image
-                                    key={i}
                                     src={tech.image || "/tech/placeholder.svg"}
                                     alt={tech.name}
-                                    width={23}
-                                    height={23}
-                                    style={{ height: 'auto' }}
-                                    title={tech.name}
+                                    width={24}
+                                    height={24}
+                                    className="w-6 h-6 object-contain"
                                 />
-                            ))}
-                        </div>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </div>
             {/* Footer Section: Action & Badges */}
-            <div className="flex flex-wrap items-center justify-between gap-4 px-6 md:px-8 py-1 rounded-b-2xl shadow-sm border-t border-gray-100 dark:border-gray-700 mt-auto bg-white dark:bg-gray-900">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 xl:px-7 py-2 rounded-b-2xl shadow-sm border-t border-gray-100 dark:border-gray-700 mt-auto bg-white dark:bg-gray-900">
                 {/* Github & View Buttons */}
                 <div className="flex items-center gap-2 h-10">
                     {project.view && typeof project.view === "string" && (
@@ -76,6 +87,11 @@ export default function ProjectTile({ project }: { project: Project }) {
                     {project.personal && (
                         <span className="px-2 bg-orange-50 dark:bg-orange-900 text-orange-700 dark:text-orange-200 rounded-full text-xs font-bold border border-orange-100/50 dark:border-orange-900/50">
                             Personal
+                        </span>
+                    )}
+                    {project.openSource && (
+                        <span className="px-2 bg-emerald-50 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-200 rounded-full text-xs font-bold border border-emerald-100/50 dark:border-emerald-900/50">
+                            Open Source
                         </span>
                     )}
                     {project.workStatus === false && (
