@@ -16,7 +16,7 @@ export function SortableItem({
     const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id, disabled });
 
     const style = {
-        transform: transform && !isDragging ? `translate3d(0px, ${transform.y}px, 0)` : undefined,
+        transform: transform && !isDragging ? CSS.Transform.toString(transform) : undefined,
         transition: isDragging ? undefined : transition,
         zIndex: isDragging ? 0 : 1,
     };

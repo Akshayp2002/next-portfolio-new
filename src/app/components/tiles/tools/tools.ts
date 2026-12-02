@@ -230,4 +230,18 @@ export const toolsData = [
     link: "https://nextjs.org/",
     image: "/tech/nextjs2.svg",
   },
+  {
+    name: "Antigravity",
+    description:
+      "Antigravity is an agentic AI coding IDE and workflow platform for building, refactoring, and shipping software faster.",
+    link: "https://antigravity.google/",
+    image: "/tech/Antigravity.svg",
+  },
+  {
+    name: "Android Studio",
+    description:
+      "Android Studio is the official IDE for Android app development, featuring Kotlin support, layout tools, and device emulators.",
+    link: "https://developer.android.com/studio",
+    image: "/tech/android.svg",
+  },
 ];

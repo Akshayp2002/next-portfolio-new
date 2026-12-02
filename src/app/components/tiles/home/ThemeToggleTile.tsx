@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { useTheme } from "../../../theme-provider";
 
 const STARS = [
@@ -13,11 +14,25 @@ const STARS = [
 
 export default function ThemeToggleTile() {
   const { theme, toggleTheme } = useTheme();
+  const tileRef = useRef<HTMLDivElement>(null);
   const isDark = theme === "dark";
+
+  const handleToggle = () => {
+    if (tileRef.current) {
+      const rect = tileRef.current.getBoundingClientRect();
+      toggleTheme({
+        x: rect.left + rect.width / 2,
+        y: rect.top + rect.height / 2,
+      });
+    } else {
+      toggleTheme();
+    }
+  };
 
   return (
     <div
-      className={`group relative w-full h-full rounded-4xl overflow-hidden border transition-all duration-500 flex flex-col justify-between p-5 sm:p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)] ${
+      ref={tileRef}
+      className={`group relative w-full h-full rounded-4xl overflow-hidden border transition-colors duration-300 flex flex-col justify-between p-5 sm:p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)] ${
         isDark
           ? "bg-gradient-to-br from-[#090d16] via-[#0f172a] to-[#0d1117] border-white/10 ring-2 ring-gray-700"
           : "bg-gradient-to-br from-[#fffaf0] via-[#fef6e4] to-[#e8f4fc] border-black/5"
@@ -25,7 +40,7 @@ export default function ThemeToggleTile() {
     >
       {/* Twinkling Stars (Dark Mode) */}
       <div
-        className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
           isDark ? "opacity-100" : "opacity-0"
         }`}
         aria-hidden="true"
@@ -41,7 +56,7 @@ export default function ThemeToggleTile() {
 
       {/* Soft Clouds / Ambient Glow (Light Mode) */}
       <div
-        className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
           isDark ? "opacity-0" : "opacity-100"
         }`}
         aria-hidden="true"
@@ -73,7 +88,7 @@ export default function ThemeToggleTile() {
       <div className="relative z-10 flex items-center justify-center my-auto">
         <button
           type="button"
-          onClick={toggleTheme}
+          onClick={handleToggle}
           onPointerDown={(e) => e.stopPropagation()}
           onMouseDown={(e) => e.stopPropagation()}
           onTouchStart={(e) => e.stopPropagation()}
@@ -82,7 +97,7 @@ export default function ThemeToggleTile() {
         >
           {/* Outer Aura Halo */}
           <span
-            className={`absolute inset-0 rounded-full blur-xl transition-all duration-700 ${
+            className={`absolute inset-0 rounded-full blur-xl transition-opacity duration-300 ${
               isDark
                 ? "bg-indigo-500/35 scale-110"
                 : "bg-amber-400/45 scale-110"
@@ -91,7 +106,7 @@ export default function ThemeToggleTile() {
 
           {/* Main Celestial Body */}
           <span
-            className={`relative w-20 h-20 rounded-full overflow-hidden shadow-lg transition-all duration-700 ${
+            className={`relative w-20 h-20 rounded-full overflow-hidden shadow-lg transition-transform duration-300 ${
               isDark
                 ? "bg-gradient-to-br from-[#818cf8] via-[#6366f1] to-[#38bdf8] shadow-[0_10px_28px_rgba(99,102,241,0.45)]"
                 : "bg-gradient-to-br from-[#fbbf24] via-[#fb923c] to-[#f43f5e] shadow-[0_10px_28px_rgba(251,146,60,0.45)]"
@@ -99,7 +114,7 @@ export default function ThemeToggleTile() {
           >
             {/* Crescent Cutout */}
             <span
-              className={`absolute -top-1 -right-1 w-14 h-14 rounded-full bg-[#0d1424] transition-transform duration-500 ease-[cubic-bezier(0.645,0.045,0.355,1)] origin-top-right ${
+              className={`absolute -top-1 -right-1 w-14 h-14 rounded-full bg-[#0d1424] transition-transform duration-300 ease-[cubic-bezier(0.645,0.045,0.355,1)] origin-top-right ${
                 isDark ? "scale-100" : "scale-0"
               }`}
             />
@@ -119,7 +134,7 @@ export default function ThemeToggleTile() {
           role="switch"
           aria-checked={isDark}
           aria-label="Toggle color theme"
-          onClick={toggleTheme}
+          onClick={handleToggle}
           className={`relative w-full h-11 rounded-full p-1 flex items-center cursor-pointer border transition-colors duration-300 ${
             isDark
               ? "bg-white/[0.07] border-white/10"

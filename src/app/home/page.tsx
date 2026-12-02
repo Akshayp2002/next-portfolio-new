@@ -8,13 +8,9 @@ import {
     useSensor,
     useSensors,
     DragStartEvent,
-    DragEndEvent,
     DragOverEvent,
     MeasuringStrategy,
 } from "@dnd-kit/core";
-import {
-    restrictToParentElement,
-} from "@dnd-kit/modifiers";
 import {
     arrayMove,
     SortableContext,
@@ -73,13 +69,8 @@ const TILE_CONFIG: Record<string, { className: string; content: React.ReactNode 
 export default function HomeInner() {
     const [items, setItems] = useState(() => Object.keys(TILE_CONFIG));
     const [activeId, setActiveId] = useState<string | null>(null);
-    const [isMounted, setIsMounted] = useState(false);
-    const [isMobile, setIsMobile] = useState(false);
+    const [isMobile, setIsMobile] = useState(true);
     const lastUpdate = useRef<number>(0);
-
-    useEffect(() => {
-        setIsMounted(true);
-    }, []);
 
     useEffect(() => {
         if (typeof window === "undefined") return;
@@ -121,11 +112,9 @@ export default function HomeInner() {
         }
     };
 
-    const handleDragEnd = (event: DragEndEvent) => {
+    const handleDragEnd = () => {
         setActiveId(null);
     };
-
-    if (!isMounted) return null;
 
     return (
         <main className="min-h-screen py-5 flex justify-center w-full">

@@ -3,15 +3,17 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
+import ContactModal from "@/components/ContactModal";
 
 const baseLinks = ["Home", "About", "Tools", "Projects", "Blog"];
 
 export default function HomeNav() {
     const pathname = usePathname();
-    
-    // Dynamically add "Testimonies" only if on that page
-    const links = pathname.startsWith("/testimonies") 
-        ? [...baseLinks, "Testimonies"] 
+    const [isContactOpen, setIsContactOpen] = useState(false);
+
+    const links = pathname.startsWith("/testimonies")
+        ? [...baseLinks, "Testimonies"]
         : baseLinks;
 
     const findIndex = () => {
@@ -26,42 +28,61 @@ export default function HomeNav() {
     const isExpanded = links.length > 5;
 
     return (
-        <div className="relative flex flex-col items-center w-full py-2 sm:py-0 overflow-x-hidden">
+        <header className="relative flex flex-col items-center w-full py-3 sm:py-1 overflow-x-hidden">
             {/* 1. SVG Logo - Top on mobile, Absolute Left on desktop */}
-            <div className="flex items-center select-none mb-4 sm:mb-0 sm:absolute sm:left-0 sm:top-1/2 sm:-translate-y-1/2">
-                <Link href="/home" className="hover:opacity-80 transition-all active:scale-95 cursor-pointer">
-                    <Image src="/logo.svg" alt="Logo" width={170} height={100} priority className="w-[140px] h-auto" />
+            <div className="flex items-center select-none mb-3 sm:mb-0 sm:absolute sm:left-0 sm:top-1/2 sm:-translate-y-1/2">
+                <Link
+                    href="/home"
+                    className="transition-transform duration-200 hover:scale-[1.03] active:scale-95 cursor-pointer"
+                >
+                    <Image
+                        src="/logo.svg"
+                        alt="Akshay Logo"
+                        width={170}
+                        height={100}
+                        priority
+                        className="w-[132px] sm:w-[140px] h-auto"
+                    />
                 </Link>
             </div>
 
-            {/* 2. Centered Pill Menu */}
-            <nav className="w-full flex justify-center items-center sm:h-20 px-2 sm:px-0">
-                <ul 
-                    className={`relative grid items-center p-1 bg-[#eeeeee] dark:bg-[#0d1117] rounded-full ring-2 ring-transparent dark:ring-gray-700 w-full transition-all duration-500 overflow-hidden mx-auto`}
-                    style={{ 
+            {/* 2. Centered Glassmorphic Pill Menu */}
+            <nav
+                aria-label="Primary navigation"
+                className="w-full flex justify-center items-center sm:h-20 px-1 sm:px-0"
+            >
+                <ul
+                    className="relative grid items-center p-1.5 rounded-full w-full mx-auto bg-white/75 dark:bg-[#0d1117]/80 backdrop-blur-md border border-black/[0.06] dark:border-white/10 shadow-[0_8px_24px_rgba(0,0,0,0.05)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-all duration-300 overflow-hidden"
+                    style={{
                         gridTemplateColumns: `repeat(${links.length}, minmax(0, 1fr))`,
-                        maxWidth: isExpanded ? '520px' : '400px'
+                        maxWidth: isExpanded ? "540px" : "420px",
                     }}
                 >
-                    {/* Animated active indicator */}
+                    {/* Spring-animated active pill */}
                     <div
-                        className="absolute left-1 top-1 h-[calc(100%-0.5rem)] rounded-full bg-white dark:bg-[#1f2732] z-0 transition-transform duration-300 ease-out shadow-sm"
+                        className="absolute left-1.5 top-1.5 h-[calc(100%-0.75rem)] rounded-full bg-white dark:bg-[#1a2230] ring-1 ring-black/[0.05] dark:ring-white/10 shadow-[0_2px_10px_rgba(0,0,0,0.08)] z-0 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
                         style={{
-                            width: `calc((100% - 0.5rem)/${links.length})`,
+                            width: `calc((100% - 0.75rem) / ${links.length})`,
                             transform: `translateX(${activeIndex * 100}%)`,
                         }}
                     />
                     {links.map((link) => {
                         const url = `/${link.toLowerCase()}`;
                         const isActive = pathname === url || pathname.startsWith(`${url}/`);
-                        
+
                         return (
                             <li key={link} className="relative z-10 w-full">
                                 <Link
                                     href={url}
-                                    className={`block w-full text-center rounded-full px-0.5 py-2 font-semibold transition-colors duration-200 truncate
-                                        ${isExpanded ? 'text-[9px] sm:text-[11px] md:text-sm' : 'text-xs sm:text-sm'}
-                                        ${isActive ? "text-gray-900 dark:text-white" : "text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"}`}
+                                    className={`block w-full text-center rounded-full px-1 py-2 font-semibold transition-colors duration-200 truncate ${
+                                        isExpanded
+                                            ? "text-[9px] sm:text-[11px] md:text-sm"
+                                            : "text-xs sm:text-sm"
+                                    } ${
+                                        isActive
+                                            ? "text-zinc-900 dark:text-white"
+                                            : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+                                    }`}
                                 >
                                     {link}
                                 </Link>
@@ -71,10 +92,19 @@ export default function HomeNav() {
                 </ul>
             </nav>
 
-            {/* 3. Right side placeholder for future content - Absolute Right on desktop */}
-            <div className="hidden sm:flex items-center sm:absolute sm:right-0 sm:top-1/2 sm:-translate-y-1/2">
-                {/* Future content goes here */}
+            {/* 3. Right-side Interactive Status Pill (Desktop) */}
+            <div className="hidden lg:flex items-center absolute right-0 top-1/2 -translate-y-1/2">
+                <button
+                    type="button"
+                    onClick={() => setIsContactOpen(true)}
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/75 dark:bg-[#0d1117]/80 text-zinc-700 dark:text-zinc-200 border border-black/[0.06] dark:border-white/10 backdrop-blur-md shadow-[0_4px_14px_rgba(0,0,0,0.04)] hover:border-emerald-300 dark:hover:border-emerald-500/40 hover:scale-[1.03] active:scale-95 transition-all duration-200 cursor-pointer"
+                >
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    Open to collabs
+                </button>
             </div>
-        </div>
+
+            <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
+        </header>
     );
 }

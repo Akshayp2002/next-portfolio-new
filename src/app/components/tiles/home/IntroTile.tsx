@@ -97,7 +97,7 @@ export default function IntroTile() {
                     I&apos;m{" "}
                     <span className="relative inline-block whitespace-nowrap z-10 font-bold text-zinc-900 dark:text-white">
                         <span className="relative z-20 font-decorative text-[19px] sm:text-[22px]">Akshay</span>
-                        <img src="/line-1.svg" alt="" aria-hidden="true" className="absolute left-0 w-full top-[-14%] -z-10 pointer-events-none" />
+                        <Image src="/line-1.svg" alt="" width={120} height={24} aria-hidden="true" className="absolute left-0 w-full h-auto top-[-14%] -z-10 pointer-events-none" />
                     </span>
                     , a Software Developer from Kerala.
                 </h1>

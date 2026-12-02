@@ -27,6 +27,34 @@ function normalizeAssetUrl(url?: string) {
   return url;
 }
 
+type ContentfulEntry = {
+  sys?: {
+    id?: string;
+    createdAt?: string;
+  };
+  fields?: {
+    poster?: {
+      fields?: {
+        file?: {
+          url?: string;
+        };
+      };
+    };
+    headding?: string;
+    quickLook?: string;
+    description?: string;
+    decription?: string;
+    discription?: string;
+    tags?: BlogTag[];
+    link?: unknown;
+  };
+};
+
+type ContentfulResponse = {
+  total?: number;
+  items?: ContentfulEntry[];
+};
+
 export async function getBlogsFromContentful(page: number, limit: number): Promise<BlogResult> {
   const spaceId = process.env.CONTENTFUL_SPACE_ID;
   const accessToken = process.env.CONTENTFUL_ACCESS_TOKEN;
@@ -44,20 +72,20 @@ export async function getBlogsFromContentful(page: number, limit: number): Promi
     environment,
   });
 
-  let response: any;
+  let response: ContentfulResponse;
   try {
-    response = await client.getEntries({
+    response = (await client.getEntries({
       content_type: contentType,
       order: ["-sys.createdAt"],
       limit,
       skip,
       include: 2,
-    });
+    })) as unknown as ContentfulResponse;
   } catch {
     return { total: 0, items: [] };
   }
 
-  const items = (response.items || []).map((item: any) => {
+  const items = (response.items || []).map((item) => {
     const poster = item.fields?.poster;
     const posterUrl = normalizeAssetUrl(poster?.fields?.file?.url);
 
