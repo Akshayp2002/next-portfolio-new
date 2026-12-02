@@ -50,11 +50,11 @@ export default function TestimonyList() {
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 animate-pulse">
-        {[1, 2, 3].map((i) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 animate-pulse">
+        {[1, 2, 3, 4].map((i) => (
           <div
             key={i}
-            className="h-48 bg-white/80 dark:bg-zinc-900/70 rounded-4xl border border-black/5 dark:border-white/10"
+            className="h-44 bg-white/80 dark:bg-zinc-900/70 rounded-4xl border border-black/5 dark:border-white/10"
           />
         ))}
       </div>
@@ -68,23 +68,23 @@ export default function TestimonyList() {
           No testimonies yet
         </p>
         <p className="text-zinc-600 dark:text-zinc-300 text-sm mt-2">
-          Be the first to leave one above!
+          Be the first to leave one!
         </p>
       </div>
     );
   }
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
       {/* 1. Work & Collaboration Testimonies */}
       {workReviews.length > 0 && (
-        <section className="space-y-5">
-          <div className="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-black/[0.06] dark:border-white/10">
-            <div className="space-y-0.5">
-              <h2 className="text-xl sm:text-2xl font-normal font-decorative tracking-[-0.02em] text-zinc-900 dark:text-white">
+        <section className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-black/[0.06] dark:border-white/10">
+            <div>
+              <h2 className="text-lg sm:text-xl font-normal font-decorative tracking-[-0.02em] text-zinc-900 dark:text-white">
                 Work &amp; Collaboration
               </h2>
-              <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 Feedback from colleagues, teams, and clients.
               </p>
             </div>
@@ -93,7 +93,7 @@ export default function TestimonyList() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {workReviews.map((review, index) => (
               <div
                 key={review.id || index}
@@ -116,14 +116,14 @@ export default function TestimonyList() {
 
       {/* 2. Compact Site Visitor Feedback */}
       {siteReviews.length > 0 && (
-        <section className="space-y-4">
-          <div className="flex flex-wrap items-end justify-between gap-2 pb-2.5 border-b border-black/[0.06] dark:border-white/10">
-            <div className="space-y-0.5">
-              <h2 className="text-lg sm:text-xl font-normal font-decorative tracking-[-0.02em] text-zinc-900 dark:text-white">
+        <section className="space-y-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-black/[0.06] dark:border-white/10">
+            <div>
+              <h2 className="text-base sm:text-lg font-normal font-decorative tracking-[-0.02em] text-zinc-900 dark:text-white">
                 Site Visitor Notes
               </h2>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Quick impressions from visitors exploring the portfolio.
+                Quick impressions from visitors exploring the site.
               </p>
             </div>
             <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/50">
@@ -131,11 +131,11 @@ export default function TestimonyList() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {siteReviews.map((item, index) => (
               <article
                 key={item.id || index}
-                className="p-3.5 rounded-3xl bg-white/85 dark:bg-[#0d1117]/90 border border-black/[0.05] dark:border-white/10 shadow-xs hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-2.5"
+                className="p-3.5 rounded-3xl bg-sky-50/50 dark:bg-sky-950/20 border border-sky-200/50 dark:border-sky-800/40 shadow-2xs hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-2"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
@@ -159,20 +159,10 @@ export default function TestimonyList() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-0.5 shrink-0">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <FiStar
-                        key={star}
-                        size={10}
-                        className={
-                          star <= item.rating
-                            ? 'text-amber-400'
-                            : 'text-zinc-200 dark:text-zinc-800'
-                        }
-                        fill={star <= item.rating ? 'currentColor' : 'none'}
-                      />
-                    ))}
-                  </div>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 dark:bg-zinc-900/90 text-amber-600 dark:text-amber-400 border border-black/[0.05] dark:border-white/10 shrink-0">
+                    <FiStar size={10} fill="currentColor" />
+                    {item.rating}
+                  </span>
                 </div>
 
                 <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed line-clamp-3">

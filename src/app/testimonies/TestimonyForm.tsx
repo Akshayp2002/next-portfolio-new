@@ -68,7 +68,8 @@ export default function TestimonyForm({ onSuccess }: TestimonyFormProps) {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto p-6 bg-gradient-to-br from-white via-[#fcfcfb] to-[#f4f3ef] dark:from-[#0d1117] dark:via-[#101622] dark:to-[#0d1117] rounded-4xl border border-black/[0.06] dark:border-white/10 dark:ring-2 dark:ring-gray-700 shadow-[0_12px_36px_rgba(0,0,0,0.08)] overflow-hidden">
+    <div className="w-full p-6 bg-gradient-to-br from-white via-[#fcfcfb] to-[#f4f3ef] dark:from-[#0d1117] dark:via-[#101622] dark:to-[#0d1117] rounded-4xl border border-black/[0.06] dark:border-white/10 dark:ring-2 dark:ring-gray-700 shadow-[0_12px_36px_rgba(0,0,0,0.06)] overflow-hidden relative">
+      <div className="pointer-events-none absolute -top-16 -right-16 w-40 h-40 rounded-full bg-emerald-300/20 dark:bg-emerald-500/10 blur-2xl" />
       <div className="text-center mb-5">
         <h2 className="text-2xl font-normal font-decorative tracking-[-0.02em] text-zinc-900 dark:text-white mb-1">
           Leave Feedback
