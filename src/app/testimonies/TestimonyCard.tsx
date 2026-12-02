@@ -11,54 +11,29 @@ interface TestimonyCardProps {
   avatar: string;
 }
 
-import styled, { keyframes } from 'styled-components';
+export default function TestimonyCard({
+  name,
+  position,
+  company,
+  review,
+  rating,
+  avatar,
+}: TestimonyCardProps) {
+  const isSiteFeedback =
+    company === 'Website Feedback' || position === 'Site Visitor';
+  const subtitle = [position, company].filter(Boolean).join(' • ');
 
-const spin = keyframes`
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
-`;
-
-const GlowContainer = styled.div`
-  position: relative;
-  padding: 1px;
-  background: transparent;
-  overflow: hidden;
-  border-radius: 2.5rem;
-  height: 100%;
-  display: flex;
-`;
-
-const GlowBorder = styled.div`
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 300%;
-  height: 300%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    transparent 120deg,
-    #eff8ffff 150deg,
-    #c6dfffff 180deg,
-    transparent 210deg,
-    transparent 360deg
-  );
-  animation: ${spin} 4s linear infinite;
-  z-index: 0;
-  filter: none;
-`;
-
-export default function TestimonyCard({ name, position, company, review, rating, avatar }: TestimonyCardProps) {
   return (
-    <GlowContainer>
-      <GlowBorder className="glow-border" />
-      <div className="group relative z-10 p-5 bg-white dark:bg-[#0D1117] rounded-[calc(2.5rem-1px)] border border-gray-200 dark:border-gray-700 transition-all hover:translate-y--1 shadow-md hover:shadow-xl flex flex-col flex-1 overflow-hidden">
-        {/* Content remains the same */}
-        <div className="flex items-center space-x-3 mb-4">
-          <div className="relative w-10 h-10 rounded-full overflow-hidden border border-gray-100 dark:border-gray-800">
-            <img 
-              src={avatar} 
-              alt={name} 
+    <article className="group relative h-full p-5 sm:p-6 bg-gradient-to-br from-white via-[#fcfcfb] to-[#f7f6f3] dark:from-[#0d1117] dark:via-[#101520] dark:to-[#0d1117] rounded-4xl border border-black/5 dark:border-white/5 dark:ring-2 dark:ring-gray-700 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden">
+      {/* Subtle hover corner glow */}
+      <div className="pointer-events-none absolute -top-12 -right-12 w-32 h-32 rounded-full bg-amber-200/25 dark:bg-indigo-500/10 blur-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
+      <div className="relative z-10 flex items-center justify-between gap-3 mb-4">
+        <div className="flex items-center space-x-3 min-w-0">
+          <div className="relative w-10 h-10 rounded-full overflow-hidden border border-black/[0.06] dark:border-white/10 shrink-0 bg-zinc-100 dark:bg-zinc-800">
+            <img
+              src={avatar}
+              alt={name}
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               onError={(e) => {
                 (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=random`;
@@ -66,30 +41,42 @@ export default function TestimonyCard({ name, position, company, review, rating,
             />
           </div>
           <div className="min-w-0">
-            <h4 className="font-bold text-gray-900 dark:text-white text-sm leading-tight truncate">{name}</h4>
-            {(position || company) && (
-              <p className="text-[10px] text-gray-500 dark:text-gray-500 font-bold uppercase tracking-wider truncate">
-                {position || company}
+            <h4 className="font-bold text-zinc-900 dark:text-white text-sm leading-tight truncate">
+              {name}
+            </h4>
+            {subtitle && (
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium truncate mt-0.5">
+                {subtitle}
               </p>
             )}
           </div>
         </div>
 
-        <div className="flex mb-3 space-x-0.5">
-          {[1, 2, 3, 4, 5].map((star) => (
-            <FiStar 
-              key={star} 
-              size={12} 
-              className={star <= rating ? 'text-yellow-400' : 'text-gray-200 dark:text-gray-800'} 
-              fill={star <= rating ? 'currentColor' : 'none'} 
-            />
-          ))}
-        </div>
-
-        <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed italic flex-grow">
-          &ldquo;{review}&rdquo;
-        </p>
+        {isSiteFeedback && (
+          <span className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/50">
+            Site
+          </span>
+        )}
       </div>
-    </GlowContainer>
+
+      <div className="relative z-10 flex mb-3 space-x-1">
+        {[1, 2, 3, 4, 5].map((star) => (
+          <FiStar
+            key={star}
+            size={13}
+            className={
+              star <= rating
+                ? 'text-amber-400'
+                : 'text-zinc-200 dark:text-zinc-800'
+            }
+            fill={star <= rating ? 'currentColor' : 'none'}
+          />
+        ))}
+      </div>
+
+      <p className="relative z-10 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed flex-grow">
+        &ldquo;{review}&rdquo;
+      </p>
+    </article>
   );
 }

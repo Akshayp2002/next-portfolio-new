@@ -1,13 +1,16 @@
 'use client';
 
 import React, { useState } from 'react';
-import { FiCheck, FiX, FiStar } from 'react-icons/fi';
+import { FiCheck, FiX, FiStar, FiGlobe, FiBriefcase } from 'react-icons/fi';
 
 interface TestimonyFormProps {
   onSuccess?: () => void;
 }
 
+type FeedbackType = 'site' | 'work';
+
 export default function TestimonyForm({ onSuccess }: TestimonyFormProps) {
+  const [feedbackType, setFeedbackType] = useState<FeedbackType>('site');
   const [formData, setFormData] = useState({
     name: '',
     position: '',
@@ -29,11 +32,21 @@ export default function TestimonyForm({ onSuccess }: TestimonyFormProps) {
     setIsSubmitting(true);
     setStatus('idle');
 
+    // Use existing Supabase schema fields without requiring any DB migration
+    const payload =
+      feedbackType === 'site'
+        ? {
+            ...formData,
+            position: formData.position.trim() || 'Site Visitor',
+            company: formData.company.trim() || 'Website Feedback',
+          }
+        : formData;
+
     try {
       const res = await fetch('/api/reviews', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(payload),
       });
 
       const result = await res.json();
@@ -55,72 +68,134 @@ export default function TestimonyForm({ onSuccess }: TestimonyFormProps) {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto p-5 bg-white dark:bg-[#0D1117] rounded-4xl border border-gray-200 dark:border-gray-700 ring-2 ring-transparent dark:ring-gray-800 shadow-xl overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <div className="text-center mb-6">
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-1">Leave a Testimony</h2>
-        <p className="text-sm text-gray-500 dark:text-gray-400">Your feedback is greatly appreciated.</p>
+    <div className="w-full max-w-md mx-auto p-6 bg-gradient-to-br from-white via-[#fcfcfb] to-[#f4f3ef] dark:from-[#0d1117] dark:via-[#101622] dark:to-[#0d1117] rounded-4xl border border-black/[0.06] dark:border-white/10 dark:ring-2 dark:ring-gray-700 shadow-[0_12px_36px_rgba(0,0,0,0.08)] overflow-hidden">
+      <div className="text-center mb-5">
+        <h2 className="text-2xl font-normal font-decorative tracking-[-0.02em] text-zinc-900 dark:text-white mb-1">
+          Leave Feedback
+        </h2>
+        <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+          Share thoughts on my website or working together.
+        </p>
       </div>
 
       {status === 'success' ? (
-        <div className="flex flex-col items-center justify-center py-8 text-center animate-in zoom-in duration-300">
-          <div className="w-14 h-14 bg-green-500/10 rounded-full flex items-center justify-center text-green-500 mb-3 border border-green-500/20">
+        <div className="flex flex-col items-center justify-center py-8 text-center modal-content-enter">
+          <div className="w-14 h-14 bg-emerald-500/10 rounded-full flex items-center justify-center text-emerald-500 mb-3 border border-emerald-500/20">
             <FiCheck size={28} />
           </div>
-          <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-1">Thank You!</h3>
-          <p className="text-sm text-gray-500 dark:text-gray-400">Submitted for review.</p>
-          <button 
+          <h3 className="text-lg font-normal font-decorative text-zinc-900 dark:text-white mb-1">
+            Thank You!
+          </h3>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            Submitted for review.
+          </p>
+          <button
+            type="button"
             onClick={() => setStatus('idle')}
-            className="mt-5 px-5 py-2 text-sm font-semibold bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 text-gray-900 dark:text-white rounded-full transition-all border border-gray-200 dark:border-white/10"
+            className="mt-5 px-5 py-2 text-xs font-semibold bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 rounded-full hover:opacity-90 active:scale-95 transition-all cursor-pointer"
           >
             Submit another
           </button>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Feedback Type Toggle */}
+          <div className="grid grid-cols-2 gap-2 p-1 rounded-full bg-black/[0.05] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/10">
+            <button
+              type="button"
+              onClick={() => setFeedbackType('site')}
+              className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                feedbackType === 'site'
+                  ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-xs'
+                  : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
+              }`}
+            >
+              <FiGlobe size={13} />
+              Site Feedback
+            </button>
+            <button
+              type="button"
+              onClick={() => setFeedbackType('work')}
+              className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                feedbackType === 'work'
+                  ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-xs'
+                  : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
+              }`}
+            >
+              <FiBriefcase size={13} />
+              Work / Collab
+            </button>
+          </div>
+
           <div className="space-y-1">
-            <label className="text-[11px] font-bold text-gray-400 dark:text-gray-500 ml-2 uppercase tracking-tight">Full Name *</label>
+            <label className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 ml-2 uppercase tracking-tight">
+              Your Name *
+            </label>
             <input
               required
               name="name"
               value={formData.name}
               onChange={handleChange}
               placeholder="John Doe"
-              className="w-full px-4 py-2.5 bg-gray-50 dark:bg-[#111821] border border-gray-200 dark:border-gray-700 rounded-2xl text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-purple-500/30 transition-all text-sm"
+              className="w-full px-4 py-2.5 bg-white/90 dark:bg-zinc-900/90 border border-black/[0.08] dark:border-white/10 rounded-2xl text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/35 focus:border-emerald-500 transition-all text-sm"
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          {feedbackType === 'work' ? (
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <label className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 ml-2 uppercase tracking-tight">
+                  Position
+                </label>
+                <input
+                  name="position"
+                  value={formData.position}
+                  onChange={handleChange}
+                  placeholder="Engineer"
+                  className="w-full px-4 py-2.5 bg-white/90 dark:bg-zinc-900/90 border border-black/[0.08] dark:border-white/10 rounded-2xl text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/35 focus:border-emerald-500 transition-all text-sm"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 ml-2 uppercase tracking-tight">
+                  Company
+                </label>
+                <input
+                  name="company"
+                  value={formData.company}
+                  onChange={handleChange}
+                  placeholder="Company"
+                  className="w-full px-4 py-2.5 bg-white/90 dark:bg-zinc-900/90 border border-black/[0.08] dark:border-white/10 rounded-2xl text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/35 focus:border-emerald-500 transition-all text-sm"
+                />
+              </div>
+            </div>
+          ) : (
             <div className="space-y-1">
-              <label className="text-[11px] font-bold text-gray-400 dark:text-gray-500 ml-2 uppercase tracking-tight">Position</label>
+              <label className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 ml-2 uppercase tracking-tight">
+                Role / Title (Optional)
+              </label>
               <input
                 name="position"
                 value={formData.position}
                 onChange={handleChange}
-                placeholder="Engineer"
-                className="w-full px-4 py-2.5 bg-gray-50 dark:bg-[#111821] border border-gray-200 dark:border-gray-700 rounded-2xl text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-purple-500/30 transition-all text-sm"
+                placeholder="Designer, Developer, Visitor..."
+                className="w-full px-4 py-2.5 bg-white/90 dark:bg-zinc-900/90 border border-black/[0.08] dark:border-white/10 rounded-2xl text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/35 focus:border-emerald-500 transition-all text-sm"
               />
             </div>
-            <div className="space-y-1">
-              <label className="text-[11px] font-bold text-gray-400 dark:text-gray-500 ml-2 uppercase tracking-tight">Company</label>
-              <input
-                name="company"
-                value={formData.company}
-                onChange={handleChange}
-                placeholder="Google"
-                className="w-full px-4 py-2.5 bg-gray-50 dark:bg-[#111821] border border-gray-200 dark:border-gray-700 rounded-2xl text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-purple-500/30 transition-all text-sm"
-              />
-            </div>
-          </div>
+          )}
 
           <div className="space-y-1">
-            <label className="text-[11px] font-bold text-gray-400 dark:text-gray-500 ml-2 uppercase tracking-tight">Rating</label>
-            <div className="flex items-center space-x-2 bg-gray-50 dark:bg-[#111821] border border-gray-200 dark:border-gray-700 rounded-2xl px-4 py-2">
+            <label className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 ml-2 uppercase tracking-tight">
+              Rating
+            </label>
+            <div className="flex items-center space-x-2 bg-white/90 dark:bg-zinc-900/90 border border-black/[0.08] dark:border-white/10 rounded-2xl px-4 py-2">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
                   key={star}
                   type="button"
                   onClick={() => setFormData(prev => ({ ...prev, rating: star }))}
-                  className={`${formData.rating >= star ? 'text-yellow-400' : 'text-gray-300 dark:text-gray-700'} transition-colors hover:scale-110`}
+                  className={`${
+                    formData.rating >= star ? 'text-amber-400' : 'text-zinc-300 dark:text-zinc-700'
+                  } transition-transform hover:scale-110 cursor-pointer`}
                 >
                   <FiStar fill={formData.rating >= star ? 'currentColor' : 'none'} size={18} />
                 </button>
@@ -129,15 +204,21 @@ export default function TestimonyForm({ onSuccess }: TestimonyFormProps) {
           </div>
 
           <div className="space-y-1">
-            <label className="text-[11px] font-bold text-gray-400 dark:text-gray-500 ml-2 uppercase tracking-tight">Review *</label>
+            <label className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 ml-2 uppercase tracking-tight">
+              Feedback *
+            </label>
             <textarea
               required
               name="review"
               value={formData.review}
               onChange={handleChange}
               rows={3}
-              placeholder="Your experience..."
-              className="w-full px-4 py-2.5 bg-gray-50 dark:bg-[#111821] border border-gray-200 dark:border-gray-700 rounded-2xl text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-purple-500/30 transition-all resize-none text-sm"
+              placeholder={
+                feedbackType === 'site'
+                  ? 'What do you think about the site, design, or projects?'
+                  : 'Share your experience working together...'
+              }
+              className="w-full px-4 py-2.5 bg-white/90 dark:bg-zinc-900/90 border border-black/[0.08] dark:border-white/10 rounded-2xl text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/35 focus:border-emerald-500 transition-all resize-none text-sm"
             />
           </div>
 
@@ -151,18 +232,22 @@ export default function TestimonyForm({ onSuccess }: TestimonyFormProps) {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-3.5 bg-gradient-to-r from-[#FF0080] to-[#FF8C00] dark:from-[#8983F7] dark:to-[#A3DAFB] text-white font-bold rounded-2xl shadow-lg hover:shadow-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed group relative overflow-hidden"
+            className="group relative w-full py-3.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-semibold rounded-2xl shadow-md hover:shadow-[0_10px_24px_rgba(16,185,129,0.2)] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed overflow-hidden cursor-pointer"
           >
-            <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+            <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 dark:via-black/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
             {isSubmitting ? (
-              <span className="flex items-center justify-center text-sm">
-                <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              <span className="relative z-10 flex items-center justify-center text-sm">
+                <svg className="animate-spin -ml-1 mr-2 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                 </svg>
                 Submitting...
               </span>
-            ) : <span className="text-sm">Send Testimony</span>}
+            ) : (
+              <span className="relative z-10 text-sm font-decorative font-normal">
+                Send Feedback
+              </span>
+            )}
           </button>
         </form>
       )}

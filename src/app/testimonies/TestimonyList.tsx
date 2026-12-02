@@ -28,9 +28,12 @@ export default function TestimonyList() {
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-pulse">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 animate-pulse">
         {[1, 2, 3].map((i) => (
-          <div key={i} className="h-48 bg-white/5 rounded-3xl" />
+          <div
+            key={i}
+            className="h-48 bg-white/80 dark:bg-zinc-900/70 rounded-4xl border border-black/5 dark:border-white/10"
+          />
         ))}
       </div>
     );
@@ -38,18 +41,26 @@ export default function TestimonyList() {
 
   if (reviews.length === 0) {
     return (
-      <div className="text-center py-12 bg-white/5 rounded-3xl border border-white/10">
-        <p className="text-white/50 text-sm font-medium uppercase tracking-widest">No testimonies yet</p>
-        <p className="text-gray-400 mt-2">Be the first to leave one!</p>
+      <div className="text-center py-12 bg-white/80 dark:bg-[#0d1117] rounded-4xl border border-black/5 dark:border-white/10">
+        <p className="text-zinc-500 dark:text-zinc-400 text-xs font-bold uppercase tracking-widest">
+          No testimonies yet
+        </p>
+        <p className="text-zinc-600 dark:text-zinc-300 text-sm mt-2">
+          Be the first to leave one above!
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
       {reviews.map((review, index) => (
-        <div key={review.id || index} className="animate-in fade-in slide-in-from-bottom-2 duration-500" style={{ animationDelay: `${index * 100}ms` }}>
-          <TestimonyCard 
+        <div
+          key={review.id || index}
+          className="h-full animate-in fade-in slide-in-from-bottom-2 duration-500"
+          style={{ animationDelay: `${index * 80}ms` }}
+        >
+          <TestimonyCard
             name={review.name}
             position={review.position}
             company={review.company}
