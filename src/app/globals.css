@@ -181,3 +181,35 @@ textarea,
 .envelope-float-3 {
   animation: envelopeCardFloat 4.5s ease-in-out 1.2s infinite;
 }
+
+@keyframes marqueeUp {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes marqueeDown {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.animate-marquee-up {
+  animation: marqueeUp 22s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-down {
+  animation: marqueeDown 24s linear infinite;
+  will-change: transform;
+}
+
+.group:hover .marquee-pause {
+  animation-play-state: paused;
+}

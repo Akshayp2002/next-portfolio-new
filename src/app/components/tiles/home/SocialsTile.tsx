@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 type SocialSlide = {
 	id: "instagram" | "linkedin";
 	label: string;
+	handle: string;
 	bgClass: string;
 	iconSrc: string;
 	url: string;
@@ -18,6 +19,7 @@ const SLIDES: SocialSlide[] = [
 	{
 		id: "instagram",
 		label: "Instagram",
+		handle: "@aks.haay_",
 		bgClass: "bg-gradient-to-br from-[#833ab4] via-[#fd1d1d] to-[#fcb045]",
 		iconSrc: "/tech/instagram.svg",
 		url: INSTAGRAM_URL,
@@ -25,7 +27,8 @@ const SLIDES: SocialSlide[] = [
 	{
 		id: "linkedin",
 		label: "LinkedIn",
-		bgClass: "bg-[#0A66C2]",
+		handle: "dev-akshay-p",
+		bgClass: "bg-gradient-to-br from-[#0A66C2] to-[#004182]",
 		iconSrc: "/tech/linkedin.svg",
 		url: LINKEDIN_URL,
 	},
@@ -43,14 +46,14 @@ export default function SocialTile() {
 	}, []);
 
 	return (
-		<div className="w-full h-full relative overflow-hidden rounded-4xl ring-2 ring-transparent dark:ring-gray-700 transition-all duration-300">
+		<div className="group w-full h-full relative overflow-hidden rounded-4xl border border-black/5 dark:border-white/5 dark:ring-2 dark:ring-gray-700 shadow-[0_8px_30px_rgba(0,0,0,0.04)] transition-all duration-300">
 			{SLIDES.map((slide, index) => {
 				const isActive = activeIndex === index;
 
 				return (
 					<div
 						key={slide.id}
-						className={`absolute inset-0 flex items-center justify-center transition-[opacity,transform,background-color] duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${slide.bgClass} dark:bg-neutral-900 dark:bg-none ${isActive ? "opacity-100 scale-100 pointer-events-auto z-10" : "opacity-0 scale-[0.98] pointer-events-none z-0"}`}
+						className={`absolute inset-0 flex flex-col items-center justify-center transition-[opacity,transform,background-color] duration-[1000ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${slide.bgClass} dark:from-[#0d1117] dark:to-[#111827] ${isActive ? "opacity-100 scale-100 pointer-events-auto z-10" : "opacity-0 scale-[0.98] pointer-events-none z-0"}`}
 						aria-hidden={!isActive}
 					>
 						<a
@@ -58,7 +61,10 @@ export default function SocialTile() {
 							target="_blank"
 							rel="noopener noreferrer"
 							aria-label={`Open ${slide.label}`}
-							className="w-24 h-24 rounded-full bg-white/12 backdrop-blur-[2px] border border-white/25 flex items-center justify-center shadow-[0_12px_35px_rgba(0,0,0,0.2)] transition-all duration-300 ease-out hover:scale-105 hover:bg-white/20"
+							onPointerDown={(e) => e.stopPropagation()}
+							onMouseDown={(e) => e.stopPropagation()}
+							onTouchStart={(e) => e.stopPropagation()}
+							className="w-24 h-24 rounded-full bg-white/15 backdrop-blur-xs border border-white/30 flex items-center justify-center shadow-[0_12px_35px_rgba(0,0,0,0.2)] transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 hover:bg-white/25"
 						>
 							<Image
 								src={slide.iconSrc}
@@ -69,15 +75,27 @@ export default function SocialTile() {
 								priority
 							/>
 						</a>
+
+						<span className="mt-3 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-black/20 dark:bg-white/10 text-white/95 backdrop-blur-xs">
+							{slide.handle}
+						</span>
 					</div>
 				);
 			})}
 
-			<div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
+			<div
+				className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20"
+				onPointerDown={(e) => e.stopPropagation()}
+				onMouseDown={(e) => e.stopPropagation()}
+				onTouchStart={(e) => e.stopPropagation()}
+			>
 				{SLIDES.map((slide, index) => (
-					<span
+					<button
 						key={`${slide.id}-dot`}
-						className={`h-1.5 rounded-full transition-all duration-300 ${activeIndex === index ? "w-6 bg-white/90" : "w-2 bg-white/50"}`}
+						type="button"
+						aria-label={`Show ${slide.label}`}
+						onClick={() => setActiveIndex(index)}
+						className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${activeIndex === index ? "w-6 bg-white/95" : "w-2 bg-white/50 hover:bg-white/75"}`}
 					/>
 				))}
 			</div>

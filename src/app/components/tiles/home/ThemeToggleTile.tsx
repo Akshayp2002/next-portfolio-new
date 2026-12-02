@@ -1,51 +1,41 @@
 "use client";
 
-// Removed duplicate React import
 import styled from "styled-components";
-import { useTheme } from '../../../theme-provider';
-
-import React, { useEffect, useState } from "react";
-// ...existing code...
+import { useTheme } from "../../../theme-provider";
+import React from "react";
 
 const ThemeToggleTile = () => {
   const { theme, toggleTheme } = useTheme();
-  const [isHydrated, setIsHydrated] = useState(false);
-  useEffect(() => {
-    setIsHydrated(true);
-  }, []);
-  if (!isHydrated) return null;
+
   return (
-    <StyledWrapper>
-      <div>
+    <StyledWrapper className="w-full h-full">
+      <div className="w-full h-full">
         <input
           id="switch"
           type="checkbox"
-          checked={theme === 'dark'}
+          checked={theme === "dark"}
           onChange={toggleTheme}
         />
-        <div className="app">
-          <div className="body bg-white rounded-4xl dark:ring-2 dark:ring-gray-700">
-            {/* <div className="phone"> */}
-              <div className="menu">
-                {/* <div className="time">4:20</div> */}
-                {/* <div className="icons">
-                  <div className="network" />
-                  <div className="battery" />
-                </div> */}
+        <div className="app w-full h-full">
+          <div className="body w-full h-full bg-white rounded-4xl border border-black/5 dark:border-white/5 dark:ring-2 dark:ring-gray-700 shadow-[0_8px_30px_rgba(0,0,0,0.04)] overflow-hidden flex items-center justify-center">
+            <div className="content">
+              <div className="circle">
+                <div className="crescent" />
               </div>
-              <div className="content">
-                <div className="circle">
-                  <div className="crescent" />
+              <label
+                htmlFor="switch"
+                className="ring-2 ring-transparent dark:ring-gray-700"
+                onPointerDown={(e) => e.stopPropagation()}
+                onMouseDown={(e) => e.stopPropagation()}
+                onTouchStart={(e) => e.stopPropagation()}
+              >
+                <div className="toggle" />
+                <div className="names">
+                  <p className="light">Light</p>
+                  <p className="dark">Dark</p>
                 </div>
-                <label htmlFor="switch" className="ring-2 ring-transparent dark:ring-gray-700">
-                  <div className="toggle" />
-                  <div className="names">
-                    <p className="light">Light</p>
-                    <p className="dark">Dark</p>
-                  </div>
-                </label>
-              </div>
-            {/* </div> */}
+              </label>
+            </div>
           </div>
         </div>
       </div>
@@ -54,235 +44,102 @@ const ThemeToggleTile = () => {
 };
 
 const StyledWrapper = styled.div`
-  /* GENERAL */
-  .credit {
-    position: fixed;
-    right: 2rem;
-    bottom: 2rem;
-    color: white;
-  }
-  .credit a {
-    color: inherit;
-  }
-  .main-circle {
-    width: 100%;
-    height: 100%;
-    border-radius: 100%;
-    background: linear-gradient(40deg, #FF0080,#FF8C00 70%);
-    position: absolute;
-    z-index: 1;
-    left: 50%;
-    -webkit-transform: translate(-50%, -70%);
-    -ms-transform: translate(-50%, -70%);
-    transform: translate(-50%, -70%)
-  }
-  .phone {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    height: 100%;
-    background-color: inherit;
-    -webkit-box-shadow: 0 4px 35px rgba(0,0,0,.1);
-    box-shadow: 0 4px 35px rgba(0,0,0,.1);
-    border-radius: 32px;
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: flex;
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-    -ms-flex-direction: column;
-    flex-direction: column;
-  }
-  .menu {
-    font-size: 80%;
-    opacity: .4;
-    padding: .8rem 1.8rem;
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: flex;
-    -webkit-box-pack: justify;
-    -ms-flex-pack: justify;
-    justify-content: space-between;
-    -webkit-box-align: center;
-    -ms-flex-align: center;
-    align-items: center;
-  }
-  .icons {
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: flex;
-    margin-top: .5rem;
-  }
-  .battery {
-    width: .85rem;
-    height: .45rem;
-    background-color: black;
-  }
-  .network {
-    width: 0;
-    height: 0;
-    border-style: solid;
-    border-width: 0 6.8px 7.2px 6.8px;
-    border-color: transparent transparent black transparent;
-    -webkit-transform: rotate(135deg);
-    -ms-transform: rotate(135deg);
-    transform: rotate(135deg);
-    margin: .12rem .5rem;
-  }
   .content {
-    display: -webkit-box;
-    display: -ms-flexbox;
     display: flex;
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-    -ms-flex-direction: column;
     flex-direction: column;
-    margin: auto;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    width: 70%;
-    -webkit-transform: translateY(5%);
-    -ms-transform: translateY(5%);
-    transform: translateY(5%);
+    width: 72%;
+    padding-top: 0.75rem;
   }
   .circle {
     position: relative;
     border-radius: 100%;
-    width: 8rem;
-    height: 8rem;
-    background: linear-gradient(40deg, #FF0080,#FF8C00 70%);
-    margin: auto;
+    width: 7.5rem;
+    height: 7.5rem;
+    background: linear-gradient(40deg, #ff0080, #ff8c00 70%);
+    box-shadow: 0 12px 28px rgba(255, 100, 50, 0.25);
+    transition: background 0.4s ease, box-shadow 0.4s ease;
   }
   .crescent {
     position: absolute;
     border-radius: 100%;
     right: 0;
-    width: 6rem;
-    height: 6rem;
+    width: 5.6rem;
+    height: 5.6rem;
     background: white;
-    -webkit-transform: scale(0);
-    -ms-transform: scale(0);
     transform: scale(0);
-    -webkit-transform-origin: top right;
-    -ms-transform-origin: top right;
     transform-origin: top right;
-    -webkit-transition: -webkit-transform .6s cubic-bezier(0.645, 0.045, 0.355, 1);
-    transition: -webkit-transform .6s cubic-bezier(0.645, 0.045, 0.355, 1);
-    transition: transform .6s cubic-bezier(0.645, 0.045, 0.355, 1);
-    transition: transform .6s cubic-bezier(0.645, 0.045, 0.355, 1), -webkit-transform .6s cubic-bezier(0.645, 0.045, 0.355, 1);
+    transition: transform 0.6s cubic-bezier(0.645, 0.045, 0.355, 1), background 0.3s ease;
   }
-  label, .toggle {
-    height: 2.8rem;
+  label,
+  .toggle {
+    height: 2.75rem;
     border-radius: 100px;
   }
   label {
     width: 100%;
-    background-color: rgba(0,0,0,.1);
+    background-color: rgba(0, 0, 0, 0.08);
     border-radius: 100px;
     position: relative;
-    margin: 1.8rem 0 4rem 0;
+    margin-top: 1.75rem;
     cursor: pointer;
+    display: block;
   }
   .toggle {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 50%;
     background-color: #fff;
-    -webkit-box-shadow: 0 2px 15px rgba(0,0,0,.15);
-    box-shadow: 0 2px 15px rgba(0,0,0,.15);
-    -webkit-transition: -webkit-transform .3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    transition: -webkit-transform .3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    transition: transform .3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    transition: transform .3s cubic-bezier(0.25, 0.46, 0.45, 0.94), -webkit-transform .3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.3s ease;
   }
   .names {
-    font-size: 90%;
-    font-weight: bolder;
-    color: black;
-    width: 65%;
-    margin-left: 17.5%;
-    margin-top: 6.5%;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #18181b;
+    inset: 0;
+    padding: 0 17.5%;
     position: absolute;
-    display: -webkit-box;
-    display: -ms-flexbox;
     display: flex;
-    -webkit-box-pack: justify;
-    -ms-flex-pack: justify;
+    align-items: center;
     justify-content: space-between;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
     user-select: none;
   }
   .dark {
-    opacity: .5;
-  }
-  .mark {
-    border-radius: 100px;
-    background-color: black;
-  }
-  .time {
-    color: black;
+    opacity: 0.5;
   }
   [type="checkbox"] {
     display: none;
   }
   [type="checkbox"]:checked + .app .toggle {
-    -webkit-transform: translateX(100%);
-    -ms-transform: translateX(100%);
     transform: translateX(100%);
-    background-color: #34323D;
+    background-color: #27272a;
+  }
+  [type="checkbox"]:checked + .app label {
+    background-color: rgba(255, 255, 255, 0.08);
   }
   [type="checkbox"]:checked + .app .dark {
     opacity: 1;
     color: white;
   }
   [type="checkbox"]:checked + .app .light {
-    opacity: 1;
+    opacity: 0.55;
     color: white;
   }
   [type="checkbox"]:checked + .app .body {
-    background-color: #0D1117;
+    background-color: #0d1117;
     color: white;
   }
   [type="checkbox"]:checked + .app .crescent {
-    -webkit-transform: scale(1);
-    -ms-transform: scale(1);
     transform: scale(1);
-    background: #0D1117;
+    background: #0d1117;
   }
   [type="checkbox"]:checked + .app .circle {
-    background: linear-gradient(40deg, #8983F7, #A3DAFB 70%);
-  }
-  [type="checkbox"]:checked + .app .main-circle {
-    background: linear-gradient(40deg, #8983F7, #A3DAFB 70%);
-  }
-  [type="checkbox"]:checked + .time {
-    color: white;
-  }
-  [type="checkbox"]:checked + .app .body .phone .menu .time {
-    color: white;
-  }
-  [type="checkbox"]:checked + .app .body .phone .menu .icons .network {
-    border-color: transparent transparent white transparent;
-  }
-  [type="checkbox"]:checked + .app .body .phone .menu .icons .battery {
-    background-color: white;
-  }
-  [type="checkbox"]:checked + .app .body {
-    border-radius: 40px;
-  }
-  .menu {
-    font-size: 80%;
-    opacity: .4;
-    padding: .8rem 1.8rem;
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: flex;
-    -webkit-box-pack: justify;
-    -ms-flex-pack: justify;
-    justify-content: space-between;
-    -webkit-box-align: center;
-    -ms-flex-align: center;
-    align-items: center;
+    background: linear-gradient(40deg, #8983f7, #a3dafb 70%);
+    box-shadow: 0 12px 28px rgba(137, 131, 247, 0.28);
   }
 `;
 
