@@ -4,6 +4,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { FiStar } from 'react-icons/fi';
 import TestimonyCard from './TestimonyCard';
+import SiteNoteModal, { type SiteNoteData } from '@/components/SiteNoteModal';
 import { Review } from '@/lib/supabase/reviews';
 
 function isSiteFeedbackReview(review: Review): boolean {
@@ -16,6 +17,7 @@ function isSiteFeedbackReview(review: Review): boolean {
 export default function TestimonyList() {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [selectedNote, setSelectedNote] = useState<SiteNoteData | null>(null);
 
   useEffect(() => {
     const fetchReviews = async () => {
@@ -135,7 +137,16 @@ export default function TestimonyList() {
             {siteReviews.map((item, index) => (
               <article
                 key={item.id || index}
-                className="p-3.5 rounded-3xl bg-sky-50/50 dark:bg-sky-950/20 border border-sky-200/50 dark:border-sky-800/40 shadow-2xs hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-2"
+                role="button"
+                tabIndex={0}
+                onClick={() => setSelectedNote(item)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedNote(item);
+                  }
+                }}
+                className="p-3.5 rounded-3xl bg-sky-50/50 dark:bg-sky-950/20 border border-sky-200/50 dark:border-sky-800/40 shadow-2xs hover:-translate-y-0.5 hover:border-sky-300 dark:hover:border-sky-600/60 transition-all duration-200 flex flex-col justify-between gap-2 cursor-pointer text-left"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
@@ -173,6 +184,8 @@ export default function TestimonyList() {
           </div>
         </section>
       )}
+
+      <SiteNoteModal note={selectedNote} onClose={() => setSelectedNote(null)} />
     </div>
   );
 }

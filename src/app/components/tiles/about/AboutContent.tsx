@@ -16,6 +16,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styled, { keyframes } from "styled-components";
 import { careersData, type CareerEntry, type CareerProject } from "@/components/tiles/about/careers";
+import SiteNoteModal, { type SiteNoteData } from "@/components/SiteNoteModal";
 
 const spinGlow = keyframes`
   from { transform: translate(-50%, -50%) rotate(0deg); }
@@ -157,6 +158,7 @@ export default function AboutContent({ testimonials: initialTestimonials = EMPTY
   const [activeTab, setActiveTab] = useState<"experience" | "education">("experience");
   const [testimonials, setTestimonials] = useState<TestimonialItem[]>(initialTestimonials);
   const [loading, setLoading] = useState(initialTestimonials.length === 0);
+  const [selectedSiteNote, setSelectedSiteNote] = useState<SiteNoteData | null>(null);
 
   const previewExperience = useMemo(() => careersData.slice(0, 2), []);
   const previewEducation = useMemo(() => education.slice(0, 2), []);
@@ -416,7 +418,30 @@ export default function AboutContent({ testimonials: initialTestimonials = EMPTY
                       {siteTestimonials.map((item) => (
                         <article
                           key={item.id}
-                          className="p-3.5 rounded-3xl bg-sky-50/50 dark:bg-sky-950/20 border border-sky-200/50 dark:border-sky-800/40 shadow-2xs hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-2"
+                          role="button"
+                          tabIndex={0}
+                          onClick={() =>
+                            setSelectedSiteNote({
+                              name: item.name,
+                              position: item.position,
+                              company: item.company,
+                              review: item.quote,
+                              rating: item.rating ?? 5,
+                            })
+                          }
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              setSelectedSiteNote({
+                                name: item.name,
+                                position: item.position,
+                                company: item.company,
+                                review: item.quote,
+                                rating: item.rating ?? 5,
+                              });
+                            }
+                          }}
+                          className="p-3.5 rounded-3xl bg-sky-50/50 dark:bg-sky-950/20 border border-sky-200/50 dark:border-sky-800/40 shadow-2xs hover:-translate-y-0.5 hover:border-sky-300 dark:hover:border-sky-600/60 transition-all duration-200 flex flex-col justify-between gap-2 cursor-pointer text-left"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-xs font-bold text-zinc-900 dark:text-white truncate">
@@ -723,6 +748,7 @@ export default function AboutContent({ testimonials: initialTestimonials = EMPTY
           </div>
         </ModalPortal>
       )}
+      <SiteNoteModal note={selectedSiteNote} onClose={() => setSelectedSiteNote(null)} />
     </main>
   );
 }
