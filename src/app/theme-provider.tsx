@@ -1,9 +1,11 @@
 "use client";
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 
 type Theme = "light" | "dark";
 export type ThemeOrigin = { x: number; y: number };
+
+const THEME_EVENT = "app-theme-change";
 
 const ThemeContext = createContext<{
   theme: Theme;
@@ -19,23 +21,47 @@ export function useTheme() {
   return useContext(ThemeContext);
 }
 
+function getStoredTheme(): Theme {
+  if (typeof window === "undefined") return "light";
+  try {
+    return localStorage.getItem("theme") === "dark" ? "dark" : "light";
+  } catch {
+    return "light";
+  }
+}
+
+function subscribeTheme(callback: () => void): () => void {
+  window.addEventListener(THEME_EVENT, callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener(THEME_EVENT, callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
 function applyThemeClass(nextTheme: Theme) {
   const root = document.documentElement;
   root.classList.remove("light", "dark");
   root.classList.add(nextTheme);
-  localStorage.setItem("theme", nextTheme);
+  try {
+    localStorage.setItem("theme", nextTheme);
+  } catch {
+    // Ignore storage errors
+  }
+  window.dispatchEvent(new CustomEvent(THEME_EVENT));
 }
 
 export default function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window !== "undefined") {
-      return (localStorage.getItem("theme") as Theme) || "light";
-    }
-    return "light";
-  });
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    getStoredTheme,
+    () => "light" as Theme
+  );
 
   useEffect(() => {
-    applyThemeClass(theme);
+    const root = document.documentElement;
+    root.classList.remove("light", "dark");
+    root.classList.add(theme);
   }, [theme]);
 
   const updateTheme = (nextTheme: Theme, origin?: ThemeOrigin) => {
@@ -68,9 +94,8 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
 
       const transition = doc.startViewTransition(() => {
         flushSync(() => {
-          setThemeState(nextTheme);
+          applyThemeClass(nextTheme);
         });
-        applyThemeClass(nextTheme);
       });
 
       transition.ready
@@ -100,7 +125,7 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
         document.documentElement.classList.remove("theme-closing", "theme-animating");
       });
     } else {
-      setThemeState(nextTheme);
+      applyThemeClass(nextTheme);
     }
   };
 

@@ -118,13 +118,13 @@ export const toolsData = [
     link: "https://aws.amazon.com/",
     image: "/tech/aws.svg",
   },
-  {
-    name: "Linux",
-    description:
-      "Linux is a free and open-source operating system kernel used in many distributions for servers, desktops, and embedded systems.",
-    link: "https://ubuntu.com/",
-    image: "/tech/linux.svg",
-  },
+  // {
+  //   name: "Linux",
+  //   description:
+  //     "Linux is a free and open-source operating system kernel used in many distributions for servers, desktops, and embedded systems.",
+  //   link: "https://ubuntu.com/",
+  //   image:lle "/tech/linux.svg",
+  // },
   {
     name: "Ubuntu",
     description:

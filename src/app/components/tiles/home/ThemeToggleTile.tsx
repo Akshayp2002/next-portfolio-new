@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { useTheme } from "../../../theme-provider";
+import CardSnowCap from "@/components/CardSnowCap";
 
 const STARS = [
   { top: "16%", left: "18%", size: "w-1 h-1", delay: "0ms" },
@@ -38,6 +39,7 @@ export default function ThemeToggleTile() {
           : "bg-gradient-to-br from-[#fffaf0] via-[#fef6e4] to-[#e8f4fc] border-black/5"
       }`}
     >
+      <CardSnowCap tileId="themeToggle" variant="b" />
       {/* Twinkling Stars (Dark Mode) */}
       <div
         className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${

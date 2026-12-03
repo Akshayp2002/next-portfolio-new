@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import MapComponent from "./MapComponent";
+import CardSnowCap from "@/components/CardSnowCap";
 
 export default function MapTile() {
     return (
         <div className="group w-full h-full relative overflow-hidden rounded-4xl border border-black/5 shadow-[0_8px_30px_rgba(0,0,0,0.04)] bg-[#e0f2f1] dark:bg-[#0d1117] dark:border-transparent dark:ring-2 dark:ring-gray-700 cursor-grab active:cursor-grabbing">
+            <CardSnowCap tileId="mapView" variant="a" />
             <MapComponent />
 
             <div className="absolute inset-0 z-10 pointer-events-none dark:bg-[#0d1117]/40" />

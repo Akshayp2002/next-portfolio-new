@@ -295,7 +295,134 @@ textarea,
 @media (prefers-reduced-motion: reduce) {
   .animate-aurora-a,
   .animate-aurora-b,
-  .animate-aurora-c {
+  .animate-aurora-c,
+  .bento-card-enter {
+    animation: none;
+  }
+}
+
+@keyframes bentoCardEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.bento-card-enter {
+  animation: bentoCardEnter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform;
+}
+
+/* Festive December - January Snow & Lights */
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 16px), 52vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 104vh, 0);
+  }
+}
+
+.snow-flake {
+  animation-name: snowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes bulbTwinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.animate-twinkle {
+  animation: bulbTwinkle 2.2s ease-in-out infinite;
+}
+
+/* Festive December - January Snow, Winter Sky & Accumulated Nav Snow */
+html.festive-season:not(.dark) body {
+  background: linear-gradient(180deg, #cfe3f7 0%, #dfecf9 45%, #edf4fc 100%);
+}
+
+html.festive-season .nav-snow-cap {
+  box-shadow:
+    inset 0 4px 0 0 rgba(255, 255, 255, 0.96),
+    inset 0 8px 10px -4px rgba(186, 230, 253, 0.6),
+    0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+html.festive-season.dark .nav-snow-cap {
+  box-shadow:
+    inset 0 3px 0 0 rgba(240, 249, 255, 0.65),
+    inset 0 7px 10px -4px rgba(125, 211, 252, 0.25),
+    0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes snowChunkDrop {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  75% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--chunk-drift, 8px), 295px, 0) scale(0.65) rotate(45deg);
+  }
+}
+
+.snow-chunk-drop {
+  animation-name: snowChunkDrop;
+  animation-timing-function: cubic-bezier(0.32, 0, 0.85, 0.45);
+  animation-fill-mode: forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes puffLeft {
+  0% { opacity: 0.95; transform: translate3d(0, 0, 0) scale(0.8); }
+  100% { opacity: 0; transform: translate3d(-26px, -18px, 0) scale(1.4); }
+}
+
+@keyframes puffRight {
+  0% { opacity: 0.95; transform: translate3d(0, 0, 0) scale(0.8); }
+  100% { opacity: 0; transform: translate3d(26px, -16px, 0) scale(1.4); }
+}
+
+@keyframes puffUp {
+  0% { opacity: 0.95; transform: translate3d(0, 0, 0) scale(0.8); }
+  100% { opacity: 0; transform: translate3d(0, -28px, 0) scale(1.3); }
+}
+
+.snowman-puff-left {
+  animation: puffLeft 500ms ease-out forwards;
+}
+
+.snowman-puff-right {
+  animation: puffRight 500ms ease-out forwards;
+}
+
+.snowman-puff-up {
+  animation: puffUp 500ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-flake,
+  .animate-twinkle,
+  .snow-chunk-drop {
     animation: none;
   }
 }

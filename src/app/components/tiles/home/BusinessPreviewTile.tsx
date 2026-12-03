@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import CardSnowCap from "@/components/CardSnowCap";
 
 export default function BusinessPreviewTile() {
     return (
         <div className="group w-full h-full relative overflow-hidden rounded-4xl bg-gradient-to-br from-[#e6f7f0] via-[#f0fdf7] to-[#d5f3e6] dark:bg-[#0d1117] dark:from-[#0d1117] dark:via-[#0f171a] dark:to-[#0d1117] border border-emerald-900/5 dark:border-white/5 dark:ring-2 dark:ring-gray-700 transition-all duration-300">
+            <CardSnowCap tileId="business" variant="b" />
             {/* Decorative ambient blobs */}
             <div className="pointer-events-none absolute -top-20 -right-16 w-[52%] aspect-square bg-emerald-300/35 dark:bg-emerald-500/10 rounded-full blur-2xl" />
             <div className="pointer-events-none absolute -bottom-24 left-[8%] w-[44%] h-[74%] bg-teal-200/45 dark:bg-teal-500/10 rounded-[50%] blur-2xl" />

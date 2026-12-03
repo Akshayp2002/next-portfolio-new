@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import CardSnowCap from "@/components/CardSnowCap";
 
 export default function BlogTile() {
   return (
     <div className="group relative w-full h-full rounded-4xl bg-gradient-to-br from-[#faf8f5] via-[#f6f6f7] to-[#efede8] dark:from-zinc-900 dark:via-[#0d1117] dark:to-zinc-950 border border-black/5 dark:border-white/5 dark:ring-2 dark:ring-gray-700 shadow-[0_18px_35px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[0_18px_35px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.05)] overflow-hidden p-6 sm:p-8 flex flex-col justify-between transition-all duration-300">
+      <CardSnowCap tileId="blog" variant="b" />
       {/* Subtle ambient glow & concentric arcs */}
       <div className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-amber-200/30 dark:bg-indigo-500/10 blur-2xl" />
       <div className="pointer-events-none absolute -bottom-24 right-[-20px] w-[340px] h-[340px] border border-black/[0.04] dark:border-white/[0.04] rounded-full" />

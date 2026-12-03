@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import HomeNav from "@/components/HomeNav";
 import AmbientBackground from "@/components/AmbientBackground";
+import FestiveDecor from "@/components/FestiveDecor";
 import ThemeProvider from "./theme-provider";
 import PageTransition from "./page-transition";
 import DelayedFooter from "@/delayed-footer";
@@ -60,6 +61,7 @@ export default function RootLayout({
       <body suppressHydrationWarning className={`${inter.variable} ${youngSerif.variable} ${junge.variable} antialiased px-6 hide-scrollbar`}>
         <ThemeProvider>
           <AmbientBackground />
+          <FestiveDecor />
           <HomeNav />
           <PageTransition>{children}</PageTransition>
           <DelayedFooter />

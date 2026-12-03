@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import CardSnowCap from "@/components/CardSnowCap";
 
 const COLUMNS = [
     {
@@ -41,6 +42,7 @@ const COLUMNS = [
 export default function TechStackTile() {
     return (
         <div className="group w-full h-full relative overflow-hidden rounded-4xl bg-gradient-to-br from-[#f8f9fb] via-white to-[#eef2f6] dark:from-[#0d1117] dark:via-[#111827] dark:to-[#090d14] border border-black/5 dark:border-white/5 dark:ring-2 dark:ring-gray-700 shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
+            <CardSnowCap tileId="techStack" variant="a" />
             {/* Subtle topographic & radial ambient depth */}
             <div
                 className="pointer-events-none absolute inset-0 opacity-35 dark:opacity-10 bg-repeat"

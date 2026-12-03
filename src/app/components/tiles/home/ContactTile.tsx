@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import ContactModal from "@/components/ContactModal";
+import CardSnowCap from "@/components/CardSnowCap";
 
 export default function ContactTile() {
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -8,6 +9,7 @@ export default function ContactTile() {
         <div
             className="group w-full h-full rounded-4xl bg-white dark:bg-zinc-950 border border-black/5 dark:border-white/5 dark:ring-2 dark:ring-gray-700 p-6 sm:p-8 flex flex-col relative overflow-hidden transition-all duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.04)]"
         >
+            <CardSnowCap tileId="contact" variant="a" />
             {/* Header */}
             <div className="relative z-40 max-w-[220px] sm:max-w-[260px]">
                 <h2 className="text-[22px] sm:text-[25px] font-semibold font-decorative tracking-[-0.02em] text-[#1e1e1e] dark:text-white leading-tight">

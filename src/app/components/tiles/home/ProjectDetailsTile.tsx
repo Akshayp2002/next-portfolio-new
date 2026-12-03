@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import CardSnowCap from "@/components/CardSnowCap";
 
 export default function ProjectDetailsTile() {
 	return (
 		<div className="group w-full h-full relative overflow-hidden rounded-4xl bg-gradient-to-br from-[#e0f2fe] via-[#f0f9ff] to-[#dbeafe] dark:from-[#0d1117] dark:via-[#0f1726] dark:to-[#0d1117] border border-sky-900/5 dark:border-white/5 dark:ring-2 dark:ring-gray-700 transition-all duration-300">
+			<CardSnowCap tileId="portrait" variant="b" />
 			{/* Decorative ambient blobs */}
 			<div className="pointer-events-none absolute -top-16 -right-16 w-[80%] h-[42%] bg-sky-300/35 dark:bg-sky-500/10 rounded-full blur-2xl" />
 			<div className="pointer-events-none absolute -bottom-16 -left-14 w-[75%] h-[42%] bg-cyan-200/45 dark:bg-cyan-500/10 rounded-full blur-2xl" />

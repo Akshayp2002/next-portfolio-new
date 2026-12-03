@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
+import CardSnowCap from "@/components/CardSnowCap";
 
 // components/tiles/home/IntroTile.tsx
 export default function IntroTile() {
@@ -11,20 +12,20 @@ export default function IntroTile() {
     const greeting = useMemo(() => {
         const hour = new Date().getHours();
 
-        if (hour < 5) return "Burning the midnight oil 🌙";
-        if (hour < 12) return "Good morning ☀️";
-        if (hour < 15) return "Good afternoon 🌤️";
-        if (hour < 18) return "Happy afternoon 🌞";
-        if (hour < 22) return "Good evening 🌆";
-        return "Good night 🌃";
+        if (hour < 5) return "Late night building mode 🦉";
+        if (hour < 12) return "Rise & build — good morning ☀️";
+        if (hour < 15) return "Hope your afternoon's going great ✨";
+        if (hour < 18) return "Golden hour coding vibes 🌤️";
+        if (hour < 22) return "Good evening, glad you stopped by 🌙";
+        return "Night owl hours — welcome! 🌌";
     }, []);
 
     const chatLines = useMemo(
         () => [
             `${greeting}`,
-            "Welcome to my corner of the web ✨",
-            "Crafting thoughtful digital products 🚀",
-            "Always open to great ideas & collabs 💡",
+            "Turning wild ideas into real software ⚡",
+            "Obsessed with clean code & tiny details 🎯",
+            "Got something cool in mind? Let's talk 💬",
         ],
         [greeting]
     );
@@ -56,6 +57,7 @@ export default function IntroTile() {
 
     return (
         <div className="relative overflow-hidden flex flex-col justify-center h-full p-6 sm:px-10 lg:px-12 bg-gradient-to-br from-white via-[#fcfcfb] to-[#f4f3ef] dark:from-[#0d1117] dark:via-[#101622] dark:to-[#0d1117] border border-black/5 dark:border-white/5 dark:ring-2 dark:ring-gray-700 rounded-4xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] transition-all duration-300">
+            <CardSnowCap tileId="intro" variant="a" />
             {/* Subtle ambient corner glow */}
             <div className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-sky-200/35 dark:bg-sky-500/10 blur-2xl" />
             <div className="pointer-events-none absolute -bottom-16 -left-16 w-40 h-40 rounded-full bg-amber-200/25 dark:bg-amber-500/5 blur-2xl" />

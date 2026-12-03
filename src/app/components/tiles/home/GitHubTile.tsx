@@ -1,8 +1,10 @@
 // components/tiles/home/GitHubTile.tsx
+import CardSnowCap from "@/components/CardSnowCap";
 
 export default function GitHubTile() {
     return (
         <div className="group w-full h-full bg-gradient-to-br from-[#0d1117] via-[#121822] to-[#090c10] p-6 relative overflow-hidden flex items-center justify-center border border-white/10 dark:ring-2 dark:ring-gray-700 rounded-4xl shadow-[0_12px_30px_rgba(0,0,0,0.18)]">
+            <CardSnowCap tileId="github" variant="a" />
             {/* Subtle ambient glow */}
             <div className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-emerald-500/15 blur-2xl transition-opacity duration-500 group-hover:opacity-100 opacity-70" />
             <div className="pointer-events-none absolute -bottom-12 -left-12 w-32 h-32 rounded-full bg-indigo-500/15 blur-2xl" />

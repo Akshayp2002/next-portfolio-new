@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import CardSnowCap from "@/components/CardSnowCap";
 
 type SocialSlide = {
 	id: "instagram" | "linkedin";
@@ -47,6 +48,7 @@ export default function SocialTile() {
 
 	return (
 		<div className="group w-full h-full relative overflow-hidden rounded-4xl border border-black/5 dark:border-white/5 dark:ring-2 dark:ring-gray-700 shadow-[0_8px_30px_rgba(0,0,0,0.04)] transition-all duration-300">
+			<CardSnowCap tileId="instagram" variant="b" />
 			{SLIDES.map((slide, index) => {
 				const isActive = activeIndex === index;
 
