@@ -64,6 +64,26 @@ export const careersData: CareerEntry[] = [
         name: "iTrend Commerce",
         image: "/projects/itrend-sp.webp",
       },
+      {
+        name: "iTrend Commerce — View 1",
+        image: "/projects/itrend-1.png",
+      },
+      {
+        name: "iTrend Commerce — View 2",
+        image: "/projects/itrend-2.png",
+      },
+      {
+        name: "iTrend Commerce — View 3",
+        image: "/projects/itrend-3.png",
+      },
+      {
+        name: "iTrend Commerce — View 4",
+        image: "/projects/itrend-4.png",
+      },
+      {
+        name: "iTrend Commerce — View 5",
+        image: "/projects/itrend-5.png",
+      },
     ],
     skills: [
       { name: "Laravel", icon: "/tech/laravel.svg" },
